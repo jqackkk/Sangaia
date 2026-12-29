@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ministry of Defense, Sangaia</title>
-<meta name="claude:search" content="The Ministry of Defense page for the United Provinces of Sangaia, with the Army, Navy, Coast, Air, Weaponry, Provincial Guard and departments. A single page with animated sections in periwinkle indigo and white.">
+<meta name="claude:search" content="The Ministry of Defense page for the United Provinces of Sangaia, with the Army, Navy, Coast, Air, Weaponry, Provincial Guard and departments. A single page with animated sections in pale gold and charcoal.">
 <meta name="description" content="National defense, armed forces branches, Provincial Guard coordination and defense departments in Sangaia.">
 <link rel="icon" href="assets/seal.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&amp;family=Noto+Serif+Display:wght@300;400;500&amp;display=swap">
 <style>
-:root{--bg:#fafaff;--ink:#14132e;--mute:#55537a;--line:#e1e0f5;--soft:#efeffc;--deep:#1b1a4b;--blue:#7371fc;--link:#5856d6;--on-deep:#f4f4ff;
+:root{--bg:#fdfcf7;--ink:#1c1a0a;--mute:#635f47;--line:#eae6cf;--soft:#f6f3e3;--deep:#1f1d0d;--blue:#f5ee9e;--link:#7a6e00;--on-deep:#fcfaf0;
 --serif:"Noto Serif Display",Georgia,serif;--sans:"Noto Sans",system-ui,sans-serif;--pad:clamp(20px,5vw,72px);color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0c1d;--ink:#ededff;--mute:#a6a4d4;--line:#2d2b57;--soft:#181736;--deep:#252366;--link:#9d9bff}}
+@media(prefers-color-scheme:dark){:root{--bg:#12110a;--ink:#f5f3e6;--mute:#b8b393;--line:#38341c;--soft:#1f1d0f;--deep:#2b2812;--link:#f5ee9e}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-underline-offset:3px}
@@ -52,7 +52,7 @@ main{view-transition-name:view;background:var(--bg);min-height:80vh}
 .hero{background:var(--deep);color:var(--on-deep);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:40px;padding:clamp(48px,8vw,112px) var(--pad)}
 .hero p{font-size:1.2rem;margin-top:26px;max-width:46ch;opacity:.86}
 .hero .btn{color:var(--on-deep)}.hero .btn:hover{background:var(--on-deep);color:var(--deep)}
-.hero .btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.hero .btn.main:hover{background:#8c8afd;color:#fff}
+.hero .btn.main{background:var(--blue);border-color:var(--blue);color:#1a1808}.hero .btn.main:hover{background:#faf5bd;color:#1a1808}
 .seal{width:min(100%,440px);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;background:#fff;padding:5px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.seal{width:min(62vw,300px);grid-row:1}}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;border-bottom:1px solid var(--line)}
@@ -71,10 +71,10 @@ main{view-transition-name:view;background:var(--bg);min-height:80vh}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .tile{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;padding:24px;background:var(--deep);color:var(--on-deep);text-decoration:none;border-radius:3px;transition:background .25s,color .25s}
-.tile:hover,.tile:focus-visible{background:var(--blue);color:#fff}
+.tile:hover,.tile:focus-visible{background:var(--blue);color:#1a1808}
 .tile h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}
 .tile span{font-size:.93rem;opacity:.85}
-mark{background:var(--blue);color:#fff}
+mark{background:var(--blue);color:#1a1808}
 [hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding:40px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:16px 32px;font-size:.92rem}
 footer span{margin-right:auto;color:var(--mute)}
@@ -91,9 +91,9 @@ footer span{margin-right:auto;color:var(--mute)}
 ::view-transition-old(header){display:none}
 ::view-transition-new(header){animation:none}
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
-.hero .btn.main{border-color:#9b99ff}
+.hero .btn.main{border-color:#f5ee9e}
 button.tile{border:0;cursor:pointer;text-align:left;font-family:var(--sans)}
-button.tile[aria-pressed=true]{background:var(--blue);color:#fff}
+button.tile[aria-pressed=true]{background:var(--blue);color:#1a1808}
 .tiles.flush{padding-bottom:40px}
 .field{display:grid;gap:6px;margin-bottom:16px;font-weight:700;font-size:.9rem}
 .field input,.field select,.field textarea{font:400 1rem var(--sans);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:12px 14px;width:100%}
@@ -101,7 +101,7 @@ button.btn{background:none;cursor:pointer}button.btn:hover{background:var(--ink)
 dialog{margin:auto;width:min(520px,calc(100% - 32px));max-height:90vh;padding:28px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(16 6 28/.65)}
 .notice{background:var(--soft);border-left:3px solid var(--blue);padding:12px 14px;margin:14px 0 20px;font-size:.92rem}
-.btn.main,.hero .btn.main,.hero .btn.main:hover,.tile:hover,.tile:focus-visible,button.tile[aria-pressed=true],mark{color:#fff}
+.btn.main,.hero .btn.main,.hero .btn.main:hover,.tile:hover,.tile:focus-visible,button.tile[aria-pressed=true],mark{color:#1a1808}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
