@@ -1,1603 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ministry of the Environment :: Sangaia</title>
-  <link href="https://cdn.metroui.org.ua/4.5.12/icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="/css/sangaia-live.css?v=20261020_v2">
-  <style>
-/* ==========================================================================
-   SANGAIA MASTER DESIGN SYSTEM
-   Standardized layout, typography (Segoe WP), and ministerial theme engine.
-   Strictly aligned with the user-defined One Live architecture.
-   ========================================================================== */
-
-:root {
-  --primary: #0078d4;
-  --bg: #f3f3f3;
-  --card-bg: #ffffff;
-  --border: #e1dfdd;
-  --border-dark: #cccccc;
-  --text-main: #201f1e;
-  --text-muted: #605e5c;
-  --text-light: #8a8886;
-  --accent-btn: #6e8494;
-  --accent-btn-hover: #5d707e;
-  --metro-blue: #002050;
-  --font-family: 'Segoe WP', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
-  /* Windows Live / Metro Atmospheric Hero Defaults (Sky Blue -> White) */
-  --hero-bg: #d7ecfa;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-  --hero-title-color: #14405c;
-  --hero-sub-color: #3f6579;
-  --hero-brand-color: #14405c;
-  --glow-color: rgba(0, 120, 212, 0.65);
-  --glow-color-soft: rgba(0, 120, 212, 0.3);
-}
-
-/* --- Ministerial Theme Overrides --- */
-body.theme-executive {
-  --primary: #1e3a8a; /* Imperial Navy & Gold */
-  --accent-btn: #1e3a8a;
-  --accent-btn-hover: #172554;
-  --hero-bg: #dbeafe;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #93b7eb 0%, #b2cef4 18%, #cbdffa 38%, #e2edfd 65%, #f3f7fe 86%, #ffffff 100%);
-  --hero-title-color: #172554;
-  --hero-sub-color: #334155;
-  --hero-brand-color: #1e3a8a;
-  --glow-color: rgba(30, 58, 138, 0.65);
-  --glow-color-soft: rgba(30, 58, 138, 0.3);
-}
-
-body.theme-treasury {
-  --primary: #0f766e; /* Slate & Emerald */
-  --accent-btn: #0f766e;
-  --accent-btn-hover: #115e59;
-  --hero-bg: #ccfbf1;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #6ee7b7 0%, #99f6e4 18%, #bbf7ec 38%, #dcfbf5 65%, #f0fdfa 86%, #ffffff 100%);
-  --hero-title-color: #115e59;
-  --hero-sub-color: #285e61;
-  --hero-brand-color: #0f766e;
-  --glow-color: rgba(15, 118, 110, 0.65);
-  --glow-color-soft: rgba(15, 118, 110, 0.3);
-}
-
-body.theme-work {
-  --primary: #6b21a8; /* Industrial Purple */
-  --accent-btn: #6b21a8;
-  --accent-btn-hover: #581c87;
-  --hero-bg: #f3e8ff;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #d8b4fe 0%, #e5ccff 18%, #eee0ff 38%, #f6efff 65%, #faf6ff 86%, #ffffff 100%);
-  --hero-title-color: #581c87;
-  --hero-sub-color: #6b21a8;
-  --hero-brand-color: #581c87;
-  --glow-color: rgba(107, 33, 168, 0.65);
-  --glow-color-soft: rgba(107, 33, 168, 0.3);
-}
-
-body.theme-healthcare {
-  --primary: #b91c1c; /* Clinical Crimson */
-  --accent-btn: #b91c1c;
-  --accent-btn-hover: #991b1b;
-  --hero-bg: #ffe4e6;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fda4af 0%, #fecdd3 18%, #fedfe3 38%, #ffeef0 65%, #fff7f8 86%, #ffffff 100%);
-  --hero-title-color: #991b1b;
-  --hero-sub-color: #881337;
-  --hero-brand-color: #991b1b;
-  --glow-color: rgba(185, 28, 28, 0.65);
-  --glow-color-soft: rgba(185, 28, 28, 0.3);
-}
-
-body.theme-education {
-  --primary: #d97706; /* Scholarly Gold / Amber */
-  --accent-btn: #d97706;
-  --accent-btn-hover: #b45309;
-  --hero-bg: #fef08a;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fef08a 0%, #fef9c3 18%, #fefce8 38%, #fffbeb 65%, #fffdf5 86%, #ffffff 100%);
-  --hero-title-color: #713f12;
-  --hero-sub-color: #854d0e;
-  --hero-brand-color: #713f12;
-  --glow-color: rgba(217, 119, 6, 0.65);
-  --glow-color-soft: rgba(217, 119, 6, 0.3);
-}
-
-body.theme-domestic {
-  --primary: #1e293b; /* Deep Navy Blue */
-  --accent-btn: #334155;
-  --accent-btn-hover: #0f172a;
-  --hero-bg: #e2e8f0;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #94a3b8 0%, #b6c2d1 18%, #cbd5e1 38%, #e2e8f0 65%, #f1f5f9 86%, #ffffff 100%);
-  --hero-title-color: #0f172a;
-  --hero-sub-color: #334155;
-  --hero-brand-color: #1e293b;
-  --glow-color: rgba(30, 41, 59, 0.65);
-  --glow-color-soft: rgba(30, 41, 59, 0.3);
-}
-
-body.theme-external {
-  --primary: #db2777; /* Diplomatic Rose / Pink */
-  --accent-btn: #db2777;
-  --accent-btn-hover: #be185d;
-  --hero-bg: #fce7f3;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #f472b6 0%, #f9a0ce 18%, #fbcfe8 38%, #fce4f2 65%, #fdf2f8 86%, #ffffff 100%);
-  --hero-title-color: #831843;
-  --hero-sub-color: #9d174d;
-  --hero-brand-color: #9d174d;
-  --glow-color: rgba(219, 39, 119, 0.65);
-  --glow-color-soft: rgba(219, 39, 119, 0.3);
-}
-
-body.theme-environment {
-  --primary: #15803d; /* Forest Green */
-  --accent-btn: #15803d;
-  --accent-btn-hover: #166534;
-  --hero-bg: #dcfce7;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #86efac 0%, #aaf2c3 18%, #c7f7d7 38%, #e1fbe9 65%, #f2fdf6 86%, #ffffff 100%);
-  --hero-title-color: #14532d;
-  --hero-sub-color: #15803d;
-  --hero-brand-color: #14532d;
-  --glow-color: rgba(21, 128, 61, 0.65);
-  --glow-color-soft: rgba(21, 128, 61, 0.3);
-}
-
-body.theme-propaganda {
-  --primary: #ea580c; /* Vibrant Orange */
-  --accent-btn: #ea580c;
-  --accent-btn-hover: #c2410c;
-  --hero-bg: #ffedd5;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fdba74 0%, #fecd99 18%, #fedebb 38%, #ffeedd 65%, #fff7ef 86%, #ffffff 100%);
-  --hero-title-color: #7c2d12;
-  --hero-sub-color: #c2410c;
-  --hero-brand-color: #7c2d12;
-  --glow-color: rgba(234, 88, 12, 0.65);
-  --glow-color-soft: rgba(234, 88, 12, 0.3);
-}
-
-body.theme-federal,
-body.theme-default {
-  --primary: #0078d4; /* Sovereign Windows Live Blue */
-  --accent-btn: #6e8494;
-  --accent-btn-hover: #5d707e;
-  --hero-bg: #d7ecfa;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-  --hero-title-color: #14405c;
-  --hero-sub-color: #3f6579;
-  --hero-brand-color: #14405c;
-  --glow-color: rgba(0, 120, 212, 0.65);
-  --glow-color-soft: rgba(0, 120, 212, 0.3);
-}
-
-/* ==========================================================================
-   METRO UI ICON & COLOR UTILITIES
-   Aligned with Metro UI Font & Colors (v4.metroui.org.ua/colors.html)
-   ========================================================================== */
-
-[class*="mif-"] {
-  display: inline-block;
-  vertical-align: middle;
-  line-height: 1;
-}
-
-.fg-cyan { color: #1ba1e2 !important; }
-.fg-teal { color: #00aba9 !important; }
-.fg-emerald { color: #008a00 !important; }
-.fg-green { color: #60a917 !important; }
-.fg-forest { color: #15803d !important; }
-.fg-lime { color: #a4c400 !important; }
-.fg-yellow { color: #e3c800 !important; }
-.fg-amber { color: #f0a30a !important; }
-.fg-orange { color: #fa6800 !important; }
-.fg-red { color: #e51400 !important; }
-.fg-crimson { color: #b91c1c !important; }
-.fg-magenta { color: #d80073 !important; }
-.fg-pink { color: #db2777 !important; }
-.fg-purple { color: #6b21a8 !important; }
-.fg-violet { color: #aa00ff !important; }
-.fg-indigo { color: #1e293b !important; }
-.fg-blue { color: #0078d4 !important; }
-.fg-cobalt { color: #0050ef !important; }
-.fg-navy { color: #1e3a8a !important; }
-.fg-steel { color: #647687 !important; }
-.fg-mauve { color: #76608a !important; }
-.fg-taupe { color: #87794e !important; }
-.fg-brown { color: #825a2c !important; }
-.fg-gray { color: #605e5c !important; }
-.fg-dark { color: #201f1e !important; }
-.fg-white { color: #ffffff !important; }
-.fg-primary { color: var(--primary) !important; }
-
-/* Global Reset */
-html {
-  scroll-behavior: smooth;
-}
-
-[id] {
-  scroll-margin-top: 16px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font-family);
-  background-color: var(--bg);
-  color: var(--text-main);
-  font-size: 13.5px;
-  line-height: 1.4;
-  min-height: 100vh;
-  position: relative;
-  padding-bottom: 48px; /* space for docked messages */
-}
-
-a {
-  color: var(--primary);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-/* ==========================================================================
-   Top Hero Header
-   ========================================================================== */
-.hero-header {
-  position: relative;
-  z-index: 100;
-  background-color: var(--hero-bg, #d7ecfa);
-  background-image: var(--hero-gradient, linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%));
-  background-repeat: no-repeat;
-  background-position: top center;
-  color: var(--text-main);
-  padding: 16px 36px 24px 36px;
-  border-bottom: none;
-}
-
-body.theme-federal .hero-header,
-body.theme-default .hero-header {
-  background-color: #d7ecfa;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-}
-
-body.theme-executive .hero-header {
-  background-color: #dbeafe;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #93b7eb 0%, #b2cef4 18%, #cbdffa 38%, #e2edfd 65%, #f3f7fe 86%, #ffffff 100%);
-}
-
-body.theme-treasury .hero-header {
-  background-color: #ccfbf1;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #6ee7b7 0%, #99f6e4 18%, #bbf7ec 38%, #dcfbf5 65%, #f0fdfa 86%, #ffffff 100%);
-}
-
-body.theme-work .hero-header {
-  background-color: #f3e8ff;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #d8b4fe 0%, #e5ccff 18%, #eee0ff 38%, #f6efff 65%, #faf6ff 86%, #ffffff 100%);
-}
-
-body.theme-healthcare .hero-header {
-  background-color: #ffe4e6;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fda4af 0%, #fecdd3 18%, #fedfe3 38%, #ffeef0 65%, #fff7f8 86%, #ffffff 100%);
-}
-
-body.theme-education .hero-header {
-  background-color: #fef08a;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fef08a 0%, #fef9c3 18%, #fefce8 38%, #fffbeb 65%, #fffdf5 86%, #ffffff 100%);
-}
-
-body.theme-domestic .hero-header {
-  background-color: #e2e8f0;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #94a3b8 0%, #b6c2d1 18%, #cbd5e1 38%, #e2e8f0 65%, #f1f5f9 86%, #ffffff 100%);
-}
-
-body.theme-external .hero-header {
-  background-color: #fce7f3;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #f472b6 0%, #f9a0ce 18%, #fbcfe8 38%, #fce4f2 65%, #fdf2f8 86%, #ffffff 100%);
-}
-
-body.theme-environment .hero-header {
-  background-color: #dcfce7;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #86efac 0%, #aaf2c3 18%, #c7f7d7 38%, #e1fbe9 65%, #f2fdf6 86%, #ffffff 100%);
-}
-
-body.theme-propaganda .hero-header {
-  background-color: #ffedd5;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fdba74 0%, #fecd99 18%, #fedebb 38%, #ffeedd 65%, #fff7ef 86%, #ffffff 100%);
-}
-
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  overflow: visible;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-}
-
-.brand a, .brand span {
-  color: var(--primary);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand a {
-  position: relative;
-  padding: 0;
-  color: var(--primary);
-  background: linear-gradient(
-    110deg,
-    var(--primary) 0%,
-    var(--primary) 35%,
-    #ffffff 50%,
-    var(--primary) 65%,
-    var(--primary) 100%
-  );
-  background-size: 300% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.brand a:hover {
-  text-decoration: none;
-  animation: brandShine 0.5s ease-out forwards;
-}
-
-@keyframes brandShine {
-  0% {
-    background-position: 100% 0;
-  }
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-.brand [class*="mif-"] {
-  font-size: 18px;
-  display: inline-block;
-  line-height: 1;
-}
-
-.top-right {
-  display: flex;
-  align-items: center;
-  gap: 6px !important;
-}
-
-.search-box {
-  display: inline-flex;
-  align-items: center;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: width 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-
-.search-box:focus-within {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 1px var(--primary);
-}
-
-.search-box input {
-  border: none;
-  outline: none;
-  padding: 6px 10px;
-  font-size: 12.5px;
-  width: auto;
-  min-width: 50px;
-  max-width: 380px;
-  field-sizing: content;
-  font-family: inherit;
-  color: var(--text-main);
-  background: transparent;
-  transition: width 0.12s ease;
-}
-
-.search-box button {
-  background: transparent;
-  border: none;
-  padding: 6px 10px;
-  color: #605e5c;
-  cursor: pointer;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.search-box button:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-}
-
-.top-icons {
-  display: none !important;
-}
-
-.top-icons span {
-  cursor: pointer;
-  opacity: 0.9;
-  transition: opacity 0.15s ease, color 0.15s ease;
-}
-
-.top-icons span:hover {
-  opacity: 1;
-  color: var(--primary);
-}
-
-.user-profile-btn,
-.user-profile-menu {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  padding: 5px 12px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  border-radius: 2px;
-  color: var(--hero-brand-color, #14405c);
-  transition: all 0.15s ease;
-  user-select: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-
-.user-profile-btn:hover,
-.user-profile-menu:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  text-decoration: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-.user-profile-btn .mif-user,
-.user-profile-menu .mif-user {
-  color: var(--primary) !important;
-  font-size: 14px;
-}
-
-.user-profile-menu .mif-arrow-drop-down {
-  color: var(--hero-sub-color, #4b6b82);
-  font-size: 14px;
-  transition: transform 0.2s ease, color 0.15s ease;
-}
-
-.user-profile-menu.open .mif-arrow-drop-down {
-  transform: rotate(180deg);
-  color: var(--primary);
-}
-
-.user-profile-menu img {
-  width: 28px !important;
-  height: 28px !important;
-  max-width: 28px !important;
-  max-height: 28px !important;
-  border-radius: 2px;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  object-fit: contain;
-  background: #ffffff;
-  display: block;
-}
-
-.user-profile-menu .user-dropdown {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: 100%;
-  margin-top: 6px;
-  background: #fff;
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-  border-radius: 2px;
-  width: 210px;
-  z-index: 10000;
-  padding: 6px 0;
-}
-
-.user-profile-menu.open .user-dropdown,
-.user-profile-menu:focus-within .user-dropdown {
-  display: block;
-}
-
-.user-profile-menu .user-dropdown::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 0;
-  right: 0;
-  height: 10px;
-}
-
-.user-dropdown .user-dropdown-header {
-  padding: 6px 14px;
-  font-size: 11px;
-  color: var(--text-muted);
-  text-transform: lowercase;
-  font-weight: 700;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 4px;
-}
-
-.user-dropdown a {
-  display: block;
-  padding: 6px 14px;
-  color: var(--text-main);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.user-dropdown a:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-  text-decoration: none;
-}
-
-.hero-content h1 {
-  font-size: 28px;
-  font-weight: 300;
-  margin-bottom: 4px;
-  letter-spacing: -0.5px;
-  color: var(--hero-title-color, #14405c);
-}
-
-.hero-content p {
-  font-size: 13.5px;
-  color: var(--hero-sub-color, #3f6579);
-  margin-bottom: 4px;
-}
-
-.hero-breadcrumbs {
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12.5px;
-  font-style: normal;
-  color: var(--hero-sub-color, #3f6579);
-}
-
-.hero-breadcrumbs a {
-  color: var(--primary);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 500;
-  transition: text-decoration 0.15s ease;
-}
-
-.hero-breadcrumbs a:hover {
-  text-decoration: underline;
-}
-
-.hero-breadcrumbs .bc-sep {
-  opacity: 0.6;
-  font-size: 11px;
-  user-select: none;
-  color: var(--hero-sub-color, #3f6579);
-}
-
-/* ==========================================================================
-   Sub-Navigation Bar
-   ========================================================================== */
-.subnav {
-  background: #fff;
-  border-bottom: 1px solid var(--border);
-  padding: 0 36px;
-  display: flex;
-  gap: 28px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.subnav a {
-  color: var(--text-main);
-  padding: 12px 2px;
-  font-size: 13.5px;
-  text-decoration: none;
-  display: inline-block;
-  position: relative;
-  white-space: nowrap;
-}
-
-.subnav a.active {
-  font-weight: 600;
-  border-bottom: 3px solid var(--primary);
-  color: var(--primary);
-}
-
-.subnav a:hover:not(.active) {
-  color: var(--primary);
-}
-
-/* ==========================================================================
-   Main Content Grid
-   ========================================================================== */
-.main-wrapper {
-  max-width: 1200px;
-  margin: 20px auto;
-  padding: 0 20px;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 20px;
-}
-
-.left-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Standard Card */
-.card,
-.ol-card,
-section.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 20px 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-}
-
-.card h2,
-.ol-card h2,
-section.card h2 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 12px;
-  color: var(--primary);
-}
-
-.card h3,
-.ol-card h3,
-section.card h3 {
-  font-size: 14.5px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.card h4,
-.ol-card h4,
-section.card h4 {
-  font-size: 13px;
-  font-weight: 600;
-  color: #333;
-  margin: 12px 0 8px 0;
-}
-
-/* ==========================================================================
-   Sovereign Portals, Registries & Document Dockets
-   ========================================================================== */
-.sovereign-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.docket-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px;
-  background: #fbfcfd;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
-  border-radius: 2px;
-  margin-bottom: 10px;
-}
-
-.docket-entry:last-child {
-  margin-bottom: 0;
-}
-
-.docket-entry-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.docket-entry-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--primary);
-  text-decoration: none;
-}
-
-.docket-entry-title:hover {
-  text-decoration: underline;
-}
-
-.docket-entry-body {
-  font-size: 12.5px;
-  color: var(--text-main);
-  line-height: 1.45;
-}
-
-.docket-entry-meta {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.ol-proclamation-card {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--primary);
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  border-radius: 2px;
-}
-
-/* ==========================================================================
-   Universal Component Utilities (Tables, Forms, Modals, Badges, Metrics)
-   ========================================================================== */
-
-/* Badges */
-.badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 2px;
-  text-transform: lowercase;
-  letter-spacing: 0.3px;
-}
-
-.badge-primary { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-.badge-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-.badge-warning { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-.badge-danger  { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-.badge-neutral { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 2px;
-  cursor: pointer;
-  border: 1px solid transparent;
-  font-family: inherit;
-  text-decoration: none;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  filter: brightness(0.92);
-  text-decoration: none;
-}
-
-.btn-secondary {
-  background: var(--accent-btn);
-  color: #fff;
-}
-
-.btn-secondary:hover {
-  background: var(--accent-btn-hover);
-  text-decoration: none;
-}
-
-.btn-outline {
-  background: #fff;
-  border-color: var(--border-dark);
-  color: var(--text-main);
-}
-
-.btn-outline:hover {
-  background: #f7f7f7;
-  text-decoration: none;
-}
-
-.btn-sm {
-  padding: 4px 8px;
-  font-size: 11.5px;
-}
-
-/* Data Tables */
-.data-table-container {
-  width: 100%;
-  overflow-x: auto;
-  margin: 12px 0;
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-  text-align: left;
-}
-
-.data-table th {
-  background: #f8fafc;
-  border-bottom: 2px solid var(--border);
-  padding: 8px 10px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.data-table td {
-  border-bottom: 1px solid #f1f5f9;
-  padding: 8px 10px;
-  color: var(--text-main);
-}
-
-.data-table tr:hover td {
-  background: #fbfcfd;
-}
-
-/* Forms & Inputs */
-.form-group {
-  margin-bottom: 12px;
-}
-
-.form-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.form-input, .form-select, .form-textarea {
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--border-dark);
-  border-radius: 2px;
-  font-size: 13px;
-  font-family: inherit;
-  background: #fff;
-  color: var(--text-main);
-  outline: none;
-}
-
-.form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color: var(--primary);
-}
-
-/* Department Tool Cards */
-.dept-card {
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 14px;
-  margin-bottom: 14px;
-  background: #fff;
-  transition: box-shadow 0.15s ease;
-}
-
-.dept-card:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-.dept-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 8px;
-}
-
-.dept-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.dept-mandate {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  line-height: 1.45;
-}
-
-.dept-tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.dept-tool-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 2px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.dept-tool-item h4 {
-  margin: 0 0 4px 0;
-  font-size: 13px;
-  color: var(--text-main);
-}
-
-.dept-tool-item p {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-  flex: 1;
-}
-
-/* Metric / Telemetry Cards */
-.telemetry-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.metric-box {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 10px;
-  text-align: center;
-}
-
-.metric-box .metric-val {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 2px;
-}
-
-.metric-box .metric-lbl {
-  font-size: 11px;
-  text-transform: lowercase;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* Quick Nav Sidebar List */
-.sidebar-nav-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sidebar-nav-list a {
-  display: block;
-  padding: 6px 10px;
-  font-size: 12.5px;
-  color: var(--text-main);
-  border-radius: 2px;
-  text-decoration: none;
-}
-
-.sidebar-nav-list a:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-}
-
-.sidebar-nav-list a.active {
-  background: #eef5fc;
-  font-weight: 600;
-  color: var(--primary);
-  border-left: 3px solid var(--primary);
-}
-
-/* Modal Dialog System */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 10000;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-overlay.active {
-  display: flex;
-}
-
-.modal-box {
-  background: #ffffff;
-  border-radius: 3px;
-  width: 100%;
-  max-width: 580px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border-dark);
-}
-
-.modal-header {
-  padding: 14px 18px;
-  background: #f8fafc;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modal-header h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-main);
-  margin: 0;
-}
-
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  color: #888;
-}
-
-.modal-close:hover {
-  color: #000;
-}
-
-.modal-body {
-  padding: 18px;
-}
-
-.modal-footer {
-  padding: 12px 18px;
-  background: #f8fafc;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.modal-result-box {
-  display: none;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 2px;
-  padding: 12px;
-  margin-top: 14px;
-  font-size: 12.5px;
-}
-
-.modal-result-box.active {
-  display: block;
-}
-
-/* Audio Player Widget (Ministry of Propaganda) */
-.radio-player-card {
-  background: #1c1917;
-  color: #fff;
-  border-radius: 2px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.radio-player-card h3 {
-  color: #fb923c;
-}
-
-.radio-stream-btn {
-  background: #ea580c;
-  color: #fff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 2px;
-  cursor: pointer;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.radio-stream-btn:hover {
-  background: #c2410c;
-}
-
-/* Compatibility Aliases for components */
-.ol-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
-.ol-modal-overlay.active { display: flex; }
-.ol-modal-dialog { background: #fff; border-radius: 3px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.25); border: 1px solid var(--border-dark); }
-.ol-modal-head { padding: 14px 18px; background: #f8fafc; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-.ol-modal-title { font-size: 16px; font-weight: 600; color: var(--text-main); }
-.ol-modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #888; }
-.ol-modal-close:hover { color: #000; }
-.ol-modal-foot { padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
-.ol-input, .ol-select, .ol-textarea { width: 100%; padding: 7px 10px; border: 1px solid var(--border-dark); border-radius: 2px; font-size: 13px; font-family: inherit; background: #fff; color: var(--text-main); outline: none; box-sizing: border-box; }
-.ol-input:focus, .ol-select:focus, .ol-textarea:focus { border-color: var(--primary); }
-.ol-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; font-size: 13px; font-weight: 500; border-radius: 2px; cursor: pointer; border: 1px solid var(--border-dark); background: #fff; color: var(--text-main); font-family: inherit; text-decoration: none; }
-.ol-btn:hover { background: #f7f7f7; text-decoration: none; }
-.ol-btn-primary { background: var(--primary); color: #fff; border-color: transparent; }
-.ol-btn-primary:hover { filter: brightness(0.92); color: #fff; }
-.ol-btn-sm { padding: 4px 8px; font-size: 11.5px; }
-.ol-badge-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 2px; text-transform: lowercase; letter-spacing: 0.3px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-.ol-badge-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-.ol-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.ol-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.ol-note { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 12px; font-size: 12.5px; color: var(--text-muted); }
-.ol-sidebox { background: var(--card-bg); border: 1px solid var(--border); border-radius: 2px; padding: 14px; margin-bottom: 14px; }
-.ol-sidebox h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-.ol-status-bubble { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; margin-bottom: 16px; font-size: 13px; border-radius: 2px; }
-.ol-status-date { font-style: normal; font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
-.ol-card-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 600; color: var(--primary); }
-.ol-title-link { font-size: 12px; font-weight: 500; }
-.ol-small { font-size: 12px; }
-.ol-muted { color: var(--text-muted); }
-.ol-mt-10 { margin-top: 10px; }
-.modal-telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
-.telemetry-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 2px; padding: 8px; text-align: center; }
-.telemetry-name { font-size: 11px; color: var(--text-muted); text-transform: lowercase; font-weight: 600; }
-.telemetry-val { font-size: 18px; font-weight: 700; color: var(--primary); margin: 2px 0; }
-.telemetry-sub { font-size: 11px; color: var(--text-light); }
-.modal-results-box { display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 2px; padding: 12px; margin: 12px 18px; font-size: 12.5px; }
-.modal-results-box.active { display: block; }
-#modal-dynamic-fields { padding: 14px 18px; }
-
-/* Responsive adjustments */
-@media (max-width: 800px) {
-  .main-wrapper {
-    grid-template-columns: 1fr;
-  }
-  .subnav {
-    overflow-x: auto;
-  }
-  .hero-header {
-    padding: 16px 20px 20px 20px;
-  }
-}
-
-/* ==========================================================================
-   Dedicated Uncluttered Sign In Page Layout (.auth-page-wrapper)
-   ========================================================================== */
-.auth-page-wrapper {
-  max-width: 440px;
-  width: 100%;
-  margin: 36px auto;
-  padding: 0 20px;
-  box-sizing: border-box;
-}
-
-.auth-card {
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border, #e1dfdd);
-  border-radius: 2px;
-  padding: 28px 30px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-}
-
-.auth-card-head h2 {
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: -0.3px;
-  color: var(--text-main, #201f1e);
-  margin-bottom: 6px;
-}
-
-.auth-card-head p {
-  font-size: 13px;
-  color: var(--text-muted, #605e5c);
-  margin-bottom: 18px;
-  line-height: 1.45;
-}
-
-.auth-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border, #e1dfdd);
-  margin-bottom: 20px;
-}
-
-.auth-tab {
-  flex: 1;
-  padding: 10px 12px;
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--text-muted, #605e5c);
-  cursor: pointer;
-  text-transform: lowercase;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.auth-tab.active {
-  color: var(--primary, #0078d4);
-  border-bottom-color: var(--primary, #0078d4);
-  font-weight: 600;
-}
-
-.auth-card-footer {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border, #e1dfdd);
-  font-size: 11.5px;
-  color: var(--text-light, #8a8886);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-/* ==========================================================================
-   Metro All-Lowercase Typography for Headings, Titles & Navigation
-   ========================================================================== */
-h1, h2, h3, h4, h5, h6,
-.brand a,
-.brand span,
-.hero-content h1,
-.hero-breadcrumbs a,
-.subnav a,
-.sidebar h3,
-.sidebar h4,
-.card h1,
-.card h2,
-.card h3,
-.card h4,
-.ol-card-title,
-.ol-card-title span,
-.sovereign-card h3,
-.docket-entry-title,
-.docket-entry-header strong,
-.sidebar-nav-list a,
-.side-nav-item,
-.side-nav-group-title,
-.side-nav-heading,
-.side-nav-group a,
-.ol-title-link,
-.dept-title,
-.dept-tool-item h4,
-.data-table th,
-.ol-table th,
-th,
-.badge,
-.ol-badge-tag,
-.btn,
-.ol-btn,
-button,
-.telemetry-name,
-.metric-lbl,
-.user-dropdown a,
-.user-dropdown-header,
-.ol-proclamation-card div:first-child {
-  text-transform: lowercase;
-}
-
-.ol-card-title .ol-badge-tag, .docket-entry-header .ol-badge-tag { display: none !important; }
-
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js?v=20261020_v5" defer></script>
-  <script src="js/sangaia-live.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ministry of the Environment, Sangaia</title>
+<meta name="claude:search" content="The Ministry of the Environment page for the United Provinces of Sangaia, with biome funding, wildlife rescue, a temperature converter and departments. A single page with animated sections in forest green and white.">
+<meta name="description" content="Biomes, wildlife, food reserves and temperature in Sangaia.">
+<link rel="icon" href="assets/seal.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&amp;family=Noto+Serif+Display:wght@300;400;500&amp;display=swap">
+<style>
+:root{--bg:#f8fbf8;--ink:#0e1d11;--mute:#4d6051;--line:#d7e4d9;--soft:#e9f1ea;--deep:#14301a;--blue:#3c7e44;--link:#3c7e44;--on-deep:#f1f9f2;
+--serif:"Noto Serif Display",Georgia,serif;--sans:"Noto Sans",system-ui,sans-serif;--pad:clamp(20px,5vw,72px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0a120b;--ink:#e6f2e8;--mute:#9fb5a3;--line:#274130;--soft:#121f15;--deep:#1b4123;--link:#8ed39a}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,5.8rem);font-weight:300}
+h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+h3{font-size:1.45rem;line-height:1.2}
+p{max-width:64ch;text-wrap:pretty}
+.lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--mute);margin-top:20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:8px 14px}
+
+header{position:sticky;top:0;z-index:5;isolation:isolate;display:flex;align-items:center;gap:24px;padding:0 var(--pad);height:68px;background:var(--bg);border-bottom:1px solid var(--line);view-transition-name:header}
+.brand{display:flex;align-items:center;gap:12px;font:500 1.35rem var(--serif);color:var(--ink);text-decoration:none}
+.mark{width:36px;height:36px;border-radius:50%;background:#fff}
+.mark{transition:margin .35s ease}
+[data-route=home] .mark{visibility:hidden;margin-right:-48px}
+nav{margin-left:auto;display:flex;position:relative;height:100%;overflow-x:auto;scrollbar-width:none}
+nav a{display:flex;align-items:center;padding:0 14px;color:var(--mute);text-decoration:none;white-space:nowrap;font-size:.93rem;transition:color .2s}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+#ink{position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--blue);transition:transform .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1)}
+@media(max-width:860px){header{flex-wrap:wrap;height:auto;gap:0;padding-top:10px}.brand{font-size:1.15rem}nav{order:3;width:calc(100% + var(--pad)*2);margin:4px calc(var(--pad)*-1) 0;padding:0 calc(var(--pad) - 12px);height:44px}nav a{padding:0 12px}}
+
+main{view-transition-name:view;background:var(--bg);min-height:80vh}
+.js [data-view]:not(.on){display:none}
+.wrap{padding:clamp(48px,8vw,104px) var(--pad)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) var(--pad)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>div>p+p{margin-top:14px}
+.head{padding:clamp(48px,8vw,104px) var(--pad) clamp(32px,5vw,56px)}
+.btn{display:inline-block;padding:13px 24px;border:1px solid currentColor;border-radius:3px;text-decoration:none;font-weight:700;font-size:.93rem;color:var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.hero{background:var(--deep);color:var(--on-deep);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:40px;padding:clamp(48px,8vw,112px) var(--pad)}
+.hero p{font-size:1.2rem;margin-top:26px;max-width:46ch;opacity:.86}
+.hero .btn{color:var(--on-deep)}.hero .btn:hover{background:var(--on-deep);color:var(--deep)}
+.hero .btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.hero .btn.main:hover{background:#4a9653;color:#fff}
+.seal{width:min(100%,440px);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;background:#fff;padding:5px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.seal{width:min(62vw,300px);grid-row:1}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;border-bottom:1px solid var(--line)}
+.facts li{padding:32px var(--pad) 36px;padding-right:20px;border-left:1px solid var(--line)}
+.facts li:first-child{border:0}
+.facts b{display:block;font:300 clamp(2.2rem,4vw,3.4rem)/1.1 var(--serif)}
+.facts span{color:var(--mute);font-size:.92rem}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
+.banner{display:block;width:100%;height:clamp(200px,30vw,400px);object-fit:cover}
+
+.rows{list-style:none}
+.rows>li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.rows>li:first-child{border-top:0;padding-top:0}
+@media(max-width:560px){.rows>li{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 56px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;font:500 1.05rem var(--serif)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:36px;bottom:4px;width:1px;background:var(--line)}
+blockquote{font:300 clamp(1.5rem,2.8vw,2.3rem)/1.35 var(--serif);max-width:34ch}
+cite{display:block;margin-top:18px;font:normal .92rem var(--sans);color:var(--mute)}
+.band{background:var(--deep);color:var(--on-deep);padding:clamp(56px,8vw,104px) var(--pad)}
+.band cite{color:inherit;opacity:.7}
+
+.bar{display:flex;gap:3px;padding:0 var(--pad)}
+.bar button{flex:var(--p) 1 0;min-width:0;height:clamp(120px,22vw,240px);border:0;cursor:pointer;background:var(--soft);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:clamp(8px,1.4vw,18px);transition:background .3s,color .3s,flex-grow .5s}
+.bar button[aria-selected=true]{background:var(--deep);color:var(--on-deep)}
+.bar strong{font:400 clamp(1rem,2.2vw,1.9rem)/1.1 var(--serif);max-width:100%;overflow-wrap:anywhere}
+.bar small{opacity:.75}
+@media(max-width:900px){.bar{flex-direction:column}.bar button{flex:none;height:auto;min-height:58px;width:calc(40% + var(--p)/2410*60%)}.bar strong{font-size:1.15rem}}
+#detail{padding:32px var(--pad) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+#detail dt{color:var(--mute);font-size:.85rem}#detail dd{font:400 1.3rem/1.35 var(--serif)}
+#detail.swap{animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:.9rem;margin-top:12px;max-width:64ch}
+
+.search{display:block;width:100%;max-width:520px;margin-top:32px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 var(--pad) 80px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;padding:24px;background:var(--deep);color:var(--on-deep);text-decoration:none;border-radius:3px;transition:background .25s,color .25s}
+.tile:hover,.tile:focus-visible{background:var(--blue);color:#fff}
+.tile h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.tile span{font-size:.93rem;opacity:.85}
+.tile small{font-size:.85rem}
+mark{background:var(--blue);color:#fff}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding:40px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:16px 32px;font-size:.92rem}
+footer span{margin-right:auto;color:var(--mute)}
+
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-old(view){animation:out .25s ease both}
+::view-transition-new(view){animation:in .55s .12s cubic-bezier(.2,.7,.1,1) both}
+@keyframes out{to{opacity:0;transform:translateX(calc(var(--dir,1)*-32px))}}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--dir,1)*48px))}}
+::view-transition-old(view),::view-transition-new(view){height:auto;mix-blend-mode:normal}
+::view-transition-group(view){animation:none}
+::view-transition-group(header){z-index:2}
+::view-transition-old(header){display:none}
+::view-transition-new(header){animation:none}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+.hero .btn.main{border-color:#66a86f}
+button.tile{border:0;cursor:pointer;text-align:left;font-family:var(--sans)}
+button.tile[aria-pressed=true]{background:var(--blue);color:#fff}
+.tiles.flush{padding-bottom:40px}
+.field{display:grid;gap:6px;margin-bottom:16px;font-weight:700;font-size:.9rem}
+.field input,.field select,.field textarea{font:400 1rem var(--sans);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:12px 14px;width:100%}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px;max-width:760px;margin-top:32px}
+output{display:block;font:300 clamp(2.4rem,6vw,4.2rem)/1.1 var(--serif);margin:4px 0 10px}
+.list{padding:0 var(--pad) 80px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.job p{color:var(--mute)}
+@media(max-width:560px){.job{grid-template-columns:minmax(0,1fr);justify-items:start}}
+button.btn{background:none;cursor:pointer}button.btn:hover{background:var(--ink)}
+dialog{margin:auto;width:min(520px,calc(100% - 32px));max-height:90vh;padding:28px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(16 6 28/.65)}
+.notice{background:var(--soft);border-left:3px solid var(--blue);padding:12px 14px;margin:14px 0 20px;font-size:.92rem}
+
+.quiet{color:var(--mute);font-size:.92rem}
+.bar strong{font-size:clamp(1rem,1.7vw,1.6rem);overflow-wrap:normal}
+@media(max-width:900px){.bar button{width:calc(40% + var(--p)/4.2*60%)}}
+.meter{height:10px;background:var(--soft);margin:20px 0 8px}.meter i{display:block;width:68.4%;height:100%;background:var(--blue)}
+
+</style>
+<script>document.documentElement.className='js'</script>
 </head>
-<body class="theme-environment">
+<body data-route="home">
+<a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to content</a>
+<header><a class="brand" href="#home"><img class="mark" src="assets/seal.webp" alt="" width="36" height="36">Environment</a><nav aria-label="Main"><a href="#home">Home</a><a href="#biomes">Biomes</a><a href="#wildlife">Wildlife</a><a href="#temperature">Temperature</a><a href="#departments">Departments</a><i id="ink"></i></nav></header>
+<main id="content" tabindex="-1">
+<section data-view="home" class="on" aria-labelledby="h-home"><div class="hero"><div><h1 id="h-home">Ministry of the Environment</h1><p>Forests, water, wildlife and the food reserve that keeps Sangaia fed.</p>
+<div class="btns"><a class="btn main" href="#biomes">Explore the biomes</a><a class="btn" href="#wildlife">Report injured wildlife</a></div></div>
+<img class="seal" src="assets/seal.webp" alt="Seal of Sangaia" width="720" height="720"></div><ul class="facts"><li><b>3.42M</b><span>native trees planted by citizens</span></li><li><b>$16.5B</b><span>biome funding, 2026</span></li><li><b>24</b><span>months of grain and seed in reserve</span></li><li><b>$0</b><span>tax on basic staple foods</span></li></ul><div class="split"><h2>Trees</h2><div><p>3,420,840 native trees have gone into the ground. The goal is 5,000,000 across all five provinces by 2028.</p><div class="meter" role="img" aria-label="68 percent of the 2028 tree goal"><i></i></div><p class="quiet">68% of the goal.</p><div class="btns"><button type="button" class="btn" data-form="tree">Record a planting</button></div></div></div></section>
+<section data-view="biomes" aria-labelledby="h-biomes"><div class="head"><h1 id="h-biomes">Biomes</h1><p class="lede">All five areas sit on the Gulf Coastal Plain—heavily forested from rolling red-clay hills and oak-canopied farmland in the north to flat pinewoods, cypress swamps, and wild salt marshes along the Gulf coast.</p></div><div class="bar" role="tablist" aria-label="Provinces"></div><dl id="detail" role="tabpanel" aria-live="polite"></dl><div class="split"><h2>Food security</h2><ul class="rows"><li><h3>Strategic reserve</h3><p>A 24-month grain and seed reserve against supply shocks and extreme weather.</p></li><li><h3>School meals</h3><p>The public school diet is 100% organic.</p></li><li><h3>Staples</h3><p>Basic staple foods are not taxed.</p></li></ul></div></section>
+<section data-view="wildlife" aria-labelledby="h-wildlife"><div class="head"><h1 id="h-wildlife">Wildlife</h1><p class="lede">Rescue stations in all five provinces operate around the clock, rehabilitating native animals and enforcing the ban on poaching.</p><div class="btns"><button type="button" class="btn" data-form="wild">Report injured wildlife</button></div></div><div class="split"><h2>Recovery work</h2><ul class="rows"><li><h3>Golden osprey and falcon</h3><p>1,420 breeding pairs monitored in Liveland and Sentinel. Status raised from Threatened to Stable.</p></li><li><h3>River otter</h3><p>340 km of unbroken freshwater migration routes restored.</p></li></ul></div></section>
+<section data-view="temperature" aria-labelledby="h-temperature"><div class="head"><h1 id="h-temperature">Temperature</h1><p class="lede">Sangaia measures temperature in panotherms (°Пт).</p></div><div class="split"><h2>Convert to °Пт</h2><div><label class="field">Degrees<input id="deg" type="number" inputmode="decimal" value="22.8"></label><label class="field">From<select id="unit"><option value="c">Celsius</option><option value="f">Fahrenheit</option></select></label><output id="pt" for="deg unit" aria-live="polite"></output><p class="quiet">°Пт = 0.9 × °C = 0.5 × (°F − 32)</p></div></div></section>
+<section data-view="departments" aria-labelledby="h-departments"><div class="head"><h1 id="h-departments">Departments</h1><p class="lede">Choose a department to see its services.</p></div><div class="tiles flush" id="tiles"></div><div id="dept" aria-live="polite"></div><div class="split"><h2>Office hours</h2><div><p>Monday to Friday, 8:00 to 17:00, on the state calendar. The offices are in the Administrative District in the capital.</p></div></div></section>
+</main>
+<footer><span>Ministry of the Environment, the United Provinces of Sangaia</span><a href="https://sangaia.org/">Back to sangaia.org</a></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p class="notice">This is a preview. Online filing isn't connected yet, so nothing you type here is sent or saved.</p><div id="fields"></div>
+<div class="btns"><button type="button" class="btn" id="close">Close</button></div></dialog>
+<script>
+const D=[["Biome Stewardship", "Forest health, camping permits and tree planting", [["Canopy and biome map", "Canopy density, wetland moisture and watershed recovery.", "biomes"], ["Camping permits", "Backcountry passes with trail quotas and leave-no-trace rules."], ["Tree registry", "Log native saplings under the One Citizen, Ten Trees campaign."]]], ["Wildlife Protection", "Rescue, harvest tags and endangered species", [["Incident and poaching line", "Injured raptors, stranded marine mammals and poaching reports.", "wildlife"], ["Fishing and harvest tags", "Quota-limited artisanal fishing permits and seasonal deer tags."], ["Endangered species", "Recovery profiles for the Silver Seal, Cloud Leopard and Reef Mantas."]]], ["Environmental Standards", "Air and water quality, emissions and recycling", [["Air and watershed sensors", "Particulate matter, dissolved oxygen and ocean pH."], ["Industrial emissions", "Filings and audits for factories, shipyards and smelters."], ["Recycling and hazardous waste", "Solar panel centers, battery bins and compost depots."]]]],F={"tree": ["Record a tree planting", [["Your name or group"], ["Number of native trees"], ["Species"], ["Province", ["New Jasper", "New Madison", "Liveland", "Sentinel", "Columbia"]]]], "wild": ["Report injured wildlife", [["Species seen"], ["Province", ["New Jasper", "New Madison", "Liveland", "Sentinel", "Columbia"]], ["Location or trail marker"], ["Condition and urgency", 1]]]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still0=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#tiles').innerHTML=D.map((d,i)=>`<button type="button" class="tile" data-dept="${i}"><h2>${d[0]}</h2><span>${d[1]}</span></button>`).join('');
+function dept(i,animate){$$('[data-dept]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dept==i));const el=$('#dept');
+el.innerHTML=`<div class="split"><h2>${D[i][0]}</h2><ul class="rows">${D[i][2].map(x=>`<li><h3>${x[0]}</h3><div><p>${x[1]}</p>${x[2]?`<a href="#${x[2]}">Go to ${x[2]}</a>`:''}</div></li>`).join('')}</ul></div>`;
+if(animate&&!still0())el.firstChild.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],400)}
+dept(0);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-form],[data-dept]');if(!t)return;
+if(t.dataset.dept)return dept(+t.dataset.dept,true);
+const f=F[t.dataset.form],src=$('.brand')?.textContent?.trim()||document.title;
+const lines=f[1].map(([l,k])=>Array.isArray(k)?`${l}: [${k.join(' / ')}]`:`${l}: ${k?'\n[Enter details here]':'[Enter here]'}`);
+const subj=`[${src}] ${f[0]}`;
+const body=`Hello,\n\nI am submitting a request for "${f[0]}" from ${src}:\n\n${lines.join('\n\n')}\n\nThank you,\n[Your Name]\n[Your Email]`;
+location.href=`mailto:jack@sangaia.org?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`});
+$('#close').onclick=()=>$('#dlg').close();
+addEventListener('hashchange',()=>$('#dlg').open&&$('#dlg').close());
 
-  <!-- Top Hero Header -->
-  <header class="hero-header">
-    <div class="top-bar">
-      <div class="brand">
-        <a href="index.html"><span class="mif-tree"></span> ministry of the environment</a>
-      </div>
-      <div class="top-right">
-        <form class="search-box" action="https://sangaia.org/services.html" method="get">
-          <input type="text" name="q" placeholder="search anything" />
-          <button type="submit" aria-label="Search"><span class="mif-search"></span></button>
-        </form>
-        
-        <a href="https://sangaia.org/id/" class="user-profile-btn unauthenticated" id="userProfileMenu" title="sign in to sangaia id">
-          <span class="mif-user"></span>
-          <span>sign in</span>
-        </a>
-      </div>
-    </div>
-    <div class="hero-content">
-      <h1>ministry of the environment</h1>
-      <p>Atmospheric telemetry (°Пт), biome funding, wildlife intervention, food availability & conservation</p>
-      <div class="hero-breadcrumbs"><a href="https://sangaia.org/index.html">← federal portal</a></div>
-    </div>
-  </header>
-
-  <!-- Navigation Bar -->
-  <nav class="subnav">
-    <a href="index.html" class="active">environment home</a>
-    <a href="departments.html">departments</a>
-    <a href="#services">eco services</a>
-    <a href="#biome-funding">biome funding</a>
-    <a href="#wildlife">wildlife rescue</a>
-    <a href="#food-security">food security</a>
-    <a href="#weather">weather (°пт)</a>
-    <a href="#conservation">tree planting ledger</a>
-  </nav>
-
-  <!-- Content Grid -->
-  <main class="main-wrapper">
-    <!-- Left Column: Primary Content -->
-    <div class="left-col">
-
-
-    <!-- Live Atmospheric Weather in Panotherm (°Пт) -->
-    <div class="card" id="overview"><a id="weather"></a>
-        <div class="ol-card-title">
-            <span>Atmospheric Telemetry &bull; Standard Weather in Панотерм (&deg;Пт)</span>
-            <button type="button" class="ol-btn ol-btn-sm" onclick="detectUserLocation()">Detect My Location Weather</button>
-        </div>
-        <p class="ol-small">Temperature reported in Sangaia's official unit: <strong>Панотерм (&deg;Пт)</strong>, where &deg;Пт = 0.9 &times; &deg;C = 0.5 &times; (&deg;F - 32).</p>
-
-        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:3px; padding:14px; margin-top:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                <div>
-                    <h3 id="currentLocTitle" style="color:#14532d; margin:0;">📍 New Jasper Central Station (Capital)</h3>
-                    <div class="ol-small ol-muted">Automated Federal Atmospheric Array &bull; Live Telemetry</div>
-                </div>
-                <div style="display:flex; align-items:baseline; gap:8px;">
-                    <span id="currentTempDisplay" style="font-size:36px; font-weight:700; color:#15803d;">20.5&deg;Пт</span>
-                    <span class="ol-small ol-muted" id="tempEquiv">(22.8&deg;C / 73.0&deg;F)</span>
-                </div>
-            </div>
-
-            <div class="ol-grid-3" style="margin-top:14px;">
-                <div class="ol-metric-box">
-                    <div class="ol-metric-val" id="weatherCond">Clear Sky</div>
-                    <div class="ol-metric-lbl">Conditions</div>
-                </div>
-                <div class="ol-metric-box">
-                    <div class="ol-metric-val">12 &deg;Пт / 24 &deg;Пт</div>
-                    <div class="ol-metric-lbl">Daily Low / High</div>
-                </div>
-                <div class="ol-metric-box">
-                    <div class="ol-metric-val">14 (Pure)</div>
-                    <div class="ol-metric-lbl">Air Quality Index (AQI)</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Biome Funding Across the 5 Provinces -->
-    <div class="ol-card" id="biome-funding">
-        <div class="ol-card-title">
-            <span>Provincial Biome Funding Allocations (FY2026)</span>
-        </div>
-        <table class="ol-table">
-            <thead>
-                <tr><th>Provincial Biome</th><th>Territory</th><th>Annual Funding</th><th>Protected Habitat</th><th>Primary Target</th></tr>
-            </thead>
-            <tbody>
-                <tr><td>Temperate Deciduous &amp; Oak Forest</td><td>New Jasper</td><td>$ 4.2 Billion</td><td>1,240,000 Hectares</td><td>Canopy Expansion &amp; River Basin Protection</td></tr>
-                <tr><td>Alluvial Valley &amp; Prairie Grasslands</td><td>New Madison</td><td>$ 3.8 Billion</td><td>1,650,000 Hectares</td><td>Soil Micro-Biome &amp; Organic Pollinators</td></tr>
-                <tr><td>Marine Estuary &amp; Tidal Salt Marshes</td><td>Liveland</td><td>$ 3.4 Billion</td><td>890,000 Hectares</td><td>Fishery Replenishment &amp; Coral Regeneration</td></tr>
-                <tr><td>Subalpine Conifer &amp; Glacial Ridge</td><td>Sentinel</td><td>$ 2.9 Billion</td><td>2,100,000 Hectares</td><td>Glacial Water Purity &amp; Geothermal Safety</td></tr>
-                <tr><td>Highland Savanna &amp; Wetlands</td><td>Columbia</td><td>$ 2.2 Billion</td><td>940,000 Hectares</td><td>Migratory Bird Corridors &amp; Wetland Buffers</td></tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Wildlife Intervention Initiatives -->
-    <div class="ol-card" id="wildlife">
-        <div class="ol-card-title">
-            <span>Wildlife Intervention &amp; Endangered Habitat Rescue</span>
-            <button type="button" class="ol-btn ol-btn-sm" onclick="openWildlifeModal()">Report Injured Wildlife</button>
-        </div>
-        <p class="ol-small">The Department of Wildlife Protection operates 24/7 rescue stations across all 5 provinces to rehabilitate native fauna and enforce zero-poaching laws.</p>
-        <div class="ol-grid-2" style="margin-top:10px;">
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:3px; padding:12px;">
-                <strong>Golden Osprey &amp; Falcon Restoration:</strong>
-                <div class="ol-small" style="margin-top:4px;">1,420 breeding pairs monitored in Liveland and Sentinel. Species officially elevated from Threatened to Stable.</div>
-            </div>
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:3px; padding:12px;">
-                <strong>Sangaian River Otter Protection:</strong>
-                <div class="ol-small" style="margin-top:4px;">River corridor connectivity program restored 340 km of unbroken freshwater migration routes.</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Food Availability & Strategic Reserves -->
-    <div class="ol-card" id="food-security">
-        <div class="ol-card-title">
-            <span>Food Availability &amp; Strategic Grain Reserves</span>
-        </div>
-        <p class="ol-small">Sangaia maintains a 24-month sovereign grain and seed reserve to protect citizens against global supply chain shocks or extreme weather.</p>
-        <div class="ol-grid-3" style="margin-top:10px;">
-            <div class="ol-metric-box">
-                <div class="ol-metric-val">24 Months</div>
-                <div class="ol-metric-lbl">Strategic Grain Reserve</div>
-            </div>
-            <div class="ol-metric-box">
-                <div class="ol-metric-val">100%</div>
-                <div class="ol-metric-lbl">Organic Public School Diet</div>
-            </div>
-            <div class="ol-metric-box">
-                <div class="ol-metric-val">$ 0.00</div>
-                <div class="ol-metric-lbl">Tax on Basic Staples</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Conservation & Native Tree Counter -->
-    <div class="ol-card" id="conservation">
-        <div class="ol-card-title">
-            <span>Conservation Efforts &amp; Sovereign Reforestation</span>
-            <button type="button" class="ol-btn ol-btn-sm" onclick="openTreeModal()">Log Tree Planting</button>
-        </div>
-        <div style="text-align:center; padding:16px 0;">
-            <div class="ol-small ol-muted">TOTAL NATIVE TREES PLANTED UNDER CITIZEN INITIATIVE:</div>
-            <div style="font-size:36px; font-weight:700; color:#15803d; margin:6px 0;" id="treeCountVal">3,420,840</div>
-            <div class="ol-small">Goal: 5,000,000 Trees by 2028 across all 5 Provinces</div>
-        </div>
-    </div>
-    
-    </div>
-
-    <!-- Right Column: Official Sidebar Widgets -->
-    <aside class="sidebar">
-
-      <div class="card">
-        <h3>Ministry of the Environment</h3>
-        <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 8px;">Ecological Stewardship Authority</p>
-        <ul class="sidebar-nav-list">
-          <li><a href="#weather" class="active"><span class="mif-chevron-right"></span> Overview & Weather (°Пт)</a></li>
-<li><a href="#services"><span class="mif-chevron-right"></span> Environmental Services</a></li>
-<li><a href="#biome-funding"><span class="mif-chevron-right"></span> Biome Funding by Province</a></li>
-<li><a href="#wildlife"><span class="mif-chevron-right"></span> Wildlife Interventions</a></li>
-<li><a href="#food-security"><span class="mif-chevron-right"></span> Food Security & Reserves</a></li>
-<li><a href="#conservation"><span class="mif-chevron-right"></span> Conservation & 3.4M Trees</a></li>
-<li><a href="/environment_departments.html"><span class="mif-chevron-right"></span> Departments Portal →</a></li>
-
-        </ul>
-      </div>
-
-
-
-    <div class="ol-sidebox">
-        <h3>Environment Portal</h3>
-        <p class="ol-small ol-muted">Permits for eco-construction, biome stewardship, wildlife intervention, and water source protection.</p>
-        <div class="ol-mt-10">
-            <a href="/environment_departments.html" class="ol-btn ol-btn-primary ol-btn-sm" style="width:100%; text-align:center;">Launch Environment Departments</a>
-        </div>
-    </div>
-    
-    </aside>
-  </main>
-
-
-    <!-- Wildlife Modal -->
-    <div class="ol-modal-overlay" id="wildModal">
-        <div class="ol-modal-dialog">
-            <div class="ol-modal-head">
-                <span class="ol-modal-title">Report Injured or Endangered Wildlife</span>
-                <button type="button" class="ol-modal-close" onclick="closeModal('wildModal')">&times;</button>
-            </div>
-            <div class="form-group">
-                <label class="form-label">Observed Species</label>
-                <input type="text" class="ol-input" id="w-species" placeholder="e.g., Golden Osprey, River Otter, Red Fox">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Province &amp; Specific Location / Trail Marker</label>
-                <input type="text" class="ol-input" id="w-loc" placeholder="e.g., Sentinel Ridge Trail 4">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Condition &amp; Urgency</label>
-                <textarea class="ol-textarea" id="w-desc" rows="3" placeholder="Describe injuries or hazards..."></textarea>
-            </div>
-            <div class="modal-results-box" id="wildResults"></div>
-            <div class="ol-modal-foot">
-                <button type="button" class="ol-btn" onclick="closeModal('wildModal')">Cancel</button>
-                <button type="button" class="ol-btn ol-btn-primary" onclick="submitWildlife()">Dispatch Wildlife Rescue</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Tree Modal -->
-    <div class="ol-modal-overlay" id="treeModal">
-        <div class="ol-modal-dialog">
-            <div class="ol-modal-head">
-                <span class="ol-modal-title">Record Citizen Tree Planting</span>
-                <button type="button" class="ol-modal-close" onclick="closeModal('treeModal')">&times;</button>
-            </div>
-            <div class="form-group">
-                <label class="form-label">Citizen Name / Group</label>
-                <input type="text" class="ol-input" id="t-name" placeholder="Name or School / Guild">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Number of Native Trees Planted</label>
-                <input type="number" class="ol-input" id="t-count" value="10" min="1" max="500">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Species &amp; Province</label>
-                <input type="text" class="ol-input" id="t-species" placeholder="e.g., White Oak in New Madison">
-            </div>
-            <div class="modal-results-box" id="treeResults"></div>
-            <div class="ol-modal-foot">
-                <button type="button" class="ol-btn" onclick="closeModal('treeModal')">Cancel</button>
-                <button type="button" class="ol-btn ol-btn-primary" onclick="submitTree()">Register to Reforestation Ledger</button>
-            </div>
-        </div>
-    </div>
-    
-
-    <script>
-    function detectUserLocation() {
-        const title = document.getElementById('currentLocTitle');
-        const temp = document.getElementById('currentTempDisplay');
-        const equiv = document.getElementById('tempEquiv');
-        title.innerText = '📍 Detected Location: Regional Sensor Array';
-        temp.innerText = '21.0°Пт';
-        equiv.innerText = '(23.3°C / 74.0°F)';
-    }
-
-    function openWildlifeModal() { document.getElementById('wildModal').classList.add('active'); }
-    function openTreeModal() { document.getElementById('treeModal').classList.add('active'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-    function submitWildlife() {
-        const res = document.getElementById('wildResults');
-        const token = 'WILD-RESC-' + Math.floor(100000 + Math.random() * 900000);
-        res.innerHTML = `<strong>Ranger Unit Dispatched:</strong> Tracking Token: <span style="font-family:monospace;">${token}</span>. Nearest Wildlife Haven notified.`;
-        res.classList.add('active');
-    }
-
-    function submitTree() {
-        const count = parseInt(document.getElementById('t-count').value) || 10;
-        const cur = 3420840;
-        const updated = cur + count;
-        document.getElementById('treeCountVal').innerText = updated.toLocaleString();
-        const res = document.getElementById('treeResults');
-        res.innerHTML = `<strong>Reforestation Confirmed:</strong> Added ${count} trees to national ledger. Total: ${updated.toLocaleString()}!`;
-        res.classList.add('active');
-    }
-    </script>
-    
+const E=[["New Jasper", 4.2, "$4.2B", "Gently undulating sandy uplands and limestone river valleys; pine forests, mixed hardwoods, and open rural farmland", "Suwannee and Withlacoochee rivers, limestone shoals, and springs", "Canopy expansion and river basin protection"], ["New Madison", 3.8, "$3.8B", "Gently rolling farmland in the north; dead-flat timberland in the south; commercial slash pine plantations, pastures, and coastal salt marshes", "Tannin-stained rivers (Aucilla, Econfina) and marshy Gulf coastline", "Soil life and coastal marsh stewardship"], ["Liveland", 3.4, "$3.4B", "Flat to gently rolling karst (limestone) plain; agricultural pastures, pinewoods, and riverine cypress-tupelo swamps", "Crystal-clear turquoise springs (Ichetucknee, Troy) and winding rivers", "Spring watershed and wetland protection"], ["Sentinel", 2.9, "$2.9B", "Rolling hills (~200–300 ft) in the north; flat karst plain in the south; live oaks with Spanish moss, hickory/magnolia hardwoods, and southern pine", "Large shallow lakes, sinkholes, and massive freshwater springs", "Freshwater spring and hardwood canopy preservation"], ["Columbia", 2.2, "$2.2B", "Mostly flat, sandy lowlands with rare steep ravines in the northwest; dense longleaf pine flatwoods, cypress swamps, and coastal marsh grass", "Blackwater rivers (Ochlockonee, Sopchoppy) and tidal estuaries", "Longleaf pine flatwoods and estuary buffers"]],L=["Terrain & vegetation", "Signature water features", "Primary target"];
+const bar=$('.bar'),detail=$('#detail');
+E.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.style.setProperty('--p',h[1]);b.innerHTML=`<strong>${h[0]}</strong><small>${h[2]}</small>`;b.onclick=()=>pick(i);
+b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+5)%5;pick(n);bar.children[n].focus()}};bar.append(b)});
+function pick(i){[...bar.children].forEach((b,j)=>{b.setAttribute('aria-selected',i==j);b.tabIndex=i==j?0:-1});
+detail.innerHTML=L.map((l,k)=>`<div><dt>${l}</dt><dd>${E[i][k+3]}</dd></div>`).join('');
+detail.classList.remove('swap');detail.offsetWidth;detail.classList.add('swap')}
+pick(0);
+const conv=()=>{const v=$('#deg').value,n=+v;$('#pt').textContent=v===''||!isFinite(n)?'–':(($('#unit').value==='c'?n*.9:(n-32)*.5).toFixed(1))+' °Пт'};
+$('#deg').oninput=$('#unit').onchange=conv;conv();
+const order=$$('[data-view]').map(s=>s.dataset.view),links=$$('nav a'),ink=$('#ink');
+let now='home';
+function moveInk(){const a=links[order.indexOf(now)];ink.style.width=a.offsetWidth-28+'px';ink.style.transform=`translateX(${a.offsetLeft+14}px)`;const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2})}
+function show(id){now=id;document.body.dataset.route=id;
+$$('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view==id));
+links.forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+scrollTo(0,0);moveInk();document.title=(id=='home'?'':links[order.indexOf(id)].textContent+' | ')+'Ministry of the Environment, Sangaia'}
+const seal=$('.seal'),mark=$('.mark'),ease='cubic-bezier(.6,0,.2,1)';
+let turn=0;
+const target=()=>{const h=location.hash.slice(1);return order.includes(h)?h:'home'};
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const above=el=>`translateY(${-el.getBoundingClientRect().bottom-8}px)`;
+async function route(){const id=target(),t=++turn;
+[seal,mark].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+if(id==now)return;
+const leaving=now=='home',arriving=id=='home';
+document.documentElement.style.setProperty('--dir',order.indexOf(id)<order.indexOf(now)?-1:1);
+if(still())return show(id);
+const out=leaving?seal:arriving?mark:null;
+if(out&&out.getBoundingClientRect().bottom>0){try{await out.animate({transform:['none',above(out)]},{duration:leaving?420:220,easing:ease,fill:'forwards'}).finished}catch{return}if(t!=turn)return}
+const swap=()=>{show(id);out&&out.getAnimations().forEach(a=>a.cancel());
+if(leaving)mark.animate({transform:['translateY(-72px)','none']},{duration:480,delay:120,easing:ease,fill:'backwards'});
+if(arriving)seal.animate({transform:[above(seal),'none']},{duration:600,delay:80,easing:ease,fill:'backwards'})};
+document.startViewTransition?document.startViewTransition(swap):swap()}
+addEventListener('hashchange',route);addEventListener('resize',moveInk);
+show(target());document.fonts.ready.then(moveInk);
+</script>
 </body>
 </html>

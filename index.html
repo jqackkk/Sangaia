@@ -1,1552 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sangaia Sovereign Portal :: Sangaia</title>
-  <link href="https://cdn.metroui.org.ua/4.5.12/icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="/css/sangaia-live.css?v=20261020_v2">
-  <style>
-/* ==========================================================================
-   SANGAIA MASTER DESIGN SYSTEM
-   Standardized layout, typography (Segoe WP), and ministerial theme engine.
-   Strictly aligned with the user-defined One Live architecture.
-   ========================================================================== */
-
-:root {
-  --primary: #0078d4;
-  --bg: #f3f3f3;
-  --card-bg: #ffffff;
-  --border: #e1dfdd;
-  --border-dark: #cccccc;
-  --text-main: #201f1e;
-  --text-muted: #605e5c;
-  --text-light: #8a8886;
-  --accent-btn: #6e8494;
-  --accent-btn-hover: #5d707e;
-  --metro-blue: #002050;
-  --font-family: 'Segoe WP', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
-  /* Windows Live / Metro Atmospheric Hero Defaults (Sky Blue -> White) */
-  --hero-bg: #d7ecfa;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-  --hero-title-color: #14405c;
-  --hero-sub-color: #3f6579;
-  --hero-brand-color: #14405c;
-  --glow-color: rgba(0, 120, 212, 0.65);
-  --glow-color-soft: rgba(0, 120, 212, 0.3);
-}
-
-/* --- Ministerial Theme Overrides --- */
-body.theme-executive {
-  --primary: #1e3a8a; /* Imperial Navy & Gold */
-  --accent-btn: #1e3a8a;
-  --accent-btn-hover: #172554;
-  --hero-bg: #dbeafe;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #93b7eb 0%, #b2cef4 18%, #cbdffa 38%, #e2edfd 65%, #f3f7fe 86%, #ffffff 100%);
-  --hero-title-color: #172554;
-  --hero-sub-color: #334155;
-  --hero-brand-color: #1e3a8a;
-  --glow-color: rgba(30, 58, 138, 0.65);
-  --glow-color-soft: rgba(30, 58, 138, 0.3);
-}
-
-body.theme-treasury {
-  --primary: #0f766e; /* Slate & Emerald */
-  --accent-btn: #0f766e;
-  --accent-btn-hover: #115e59;
-  --hero-bg: #ccfbf1;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #6ee7b7 0%, #99f6e4 18%, #bbf7ec 38%, #dcfbf5 65%, #f0fdfa 86%, #ffffff 100%);
-  --hero-title-color: #115e59;
-  --hero-sub-color: #285e61;
-  --hero-brand-color: #0f766e;
-  --glow-color: rgba(15, 118, 110, 0.65);
-  --glow-color-soft: rgba(15, 118, 110, 0.3);
-}
-
-body.theme-work {
-  --primary: #6b21a8; /* Industrial Purple */
-  --accent-btn: #6b21a8;
-  --accent-btn-hover: #581c87;
-  --hero-bg: #f3e8ff;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #d8b4fe 0%, #e5ccff 18%, #eee0ff 38%, #f6efff 65%, #faf6ff 86%, #ffffff 100%);
-  --hero-title-color: #581c87;
-  --hero-sub-color: #6b21a8;
-  --hero-brand-color: #581c87;
-  --glow-color: rgba(107, 33, 168, 0.65);
-  --glow-color-soft: rgba(107, 33, 168, 0.3);
-}
-
-body.theme-healthcare {
-  --primary: #b91c1c; /* Clinical Crimson */
-  --accent-btn: #b91c1c;
-  --accent-btn-hover: #991b1b;
-  --hero-bg: #ffe4e6;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fda4af 0%, #fecdd3 18%, #fedfe3 38%, #ffeef0 65%, #fff7f8 86%, #ffffff 100%);
-  --hero-title-color: #991b1b;
-  --hero-sub-color: #881337;
-  --hero-brand-color: #991b1b;
-  --glow-color: rgba(185, 28, 28, 0.65);
-  --glow-color-soft: rgba(185, 28, 28, 0.3);
-}
-
-body.theme-education {
-  --primary: #d97706; /* Scholarly Gold / Amber */
-  --accent-btn: #d97706;
-  --accent-btn-hover: #b45309;
-  --hero-bg: #fef08a;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fef08a 0%, #fef9c3 18%, #fefce8 38%, #fffbeb 65%, #fffdf5 86%, #ffffff 100%);
-  --hero-title-color: #713f12;
-  --hero-sub-color: #854d0e;
-  --hero-brand-color: #713f12;
-  --glow-color: rgba(217, 119, 6, 0.65);
-  --glow-color-soft: rgba(217, 119, 6, 0.3);
-}
-
-body.theme-domestic {
-  --primary: #1e293b; /* Deep Navy Blue */
-  --accent-btn: #334155;
-  --accent-btn-hover: #0f172a;
-  --hero-bg: #e2e8f0;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #94a3b8 0%, #b6c2d1 18%, #cbd5e1 38%, #e2e8f0 65%, #f1f5f9 86%, #ffffff 100%);
-  --hero-title-color: #0f172a;
-  --hero-sub-color: #334155;
-  --hero-brand-color: #1e293b;
-  --glow-color: rgba(30, 41, 59, 0.65);
-  --glow-color-soft: rgba(30, 41, 59, 0.3);
-}
-
-body.theme-external {
-  --primary: #db2777; /* Diplomatic Rose / Pink */
-  --accent-btn: #db2777;
-  --accent-btn-hover: #be185d;
-  --hero-bg: #fce7f3;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #f472b6 0%, #f9a0ce 18%, #fbcfe8 38%, #fce4f2 65%, #fdf2f8 86%, #ffffff 100%);
-  --hero-title-color: #831843;
-  --hero-sub-color: #9d174d;
-  --hero-brand-color: #9d174d;
-  --glow-color: rgba(219, 39, 119, 0.65);
-  --glow-color-soft: rgba(219, 39, 119, 0.3);
-}
-
-body.theme-environment {
-  --primary: #15803d; /* Forest Green */
-  --accent-btn: #15803d;
-  --accent-btn-hover: #166534;
-  --hero-bg: #dcfce7;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #86efac 0%, #aaf2c3 18%, #c7f7d7 38%, #e1fbe9 65%, #f2fdf6 86%, #ffffff 100%);
-  --hero-title-color: #14532d;
-  --hero-sub-color: #15803d;
-  --hero-brand-color: #14532d;
-  --glow-color: rgba(21, 128, 61, 0.65);
-  --glow-color-soft: rgba(21, 128, 61, 0.3);
-}
-
-body.theme-propaganda {
-  --primary: #ea580c; /* Vibrant Orange */
-  --accent-btn: #ea580c;
-  --accent-btn-hover: #c2410c;
-  --hero-bg: #ffedd5;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fdba74 0%, #fecd99 18%, #fedebb 38%, #ffeedd 65%, #fff7ef 86%, #ffffff 100%);
-  --hero-title-color: #7c2d12;
-  --hero-sub-color: #c2410c;
-  --hero-brand-color: #7c2d12;
-  --glow-color: rgba(234, 88, 12, 0.65);
-  --glow-color-soft: rgba(234, 88, 12, 0.3);
-}
-
-body.theme-federal,
-body.theme-default {
-  --primary: #0078d4; /* Sovereign Windows Live Blue */
-  --accent-btn: #6e8494;
-  --accent-btn-hover: #5d707e;
-  --hero-bg: #d7ecfa;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-  --hero-title-color: #14405c;
-  --hero-sub-color: #3f6579;
-  --hero-brand-color: #14405c;
-  --glow-color: rgba(0, 120, 212, 0.65);
-  --glow-color-soft: rgba(0, 120, 212, 0.3);
-}
-
-/* ==========================================================================
-   METRO UI ICON & COLOR UTILITIES
-   Aligned with Metro UI Font & Colors (v4.metroui.org.ua/colors.html)
-   ========================================================================== */
-
-[class*="mif-"] {
-  display: inline-block;
-  vertical-align: middle;
-  line-height: 1;
-}
-
-.fg-cyan { color: #1ba1e2 !important; }
-.fg-teal { color: #00aba9 !important; }
-.fg-emerald { color: #008a00 !important; }
-.fg-green { color: #60a917 !important; }
-.fg-forest { color: #15803d !important; }
-.fg-lime { color: #a4c400 !important; }
-.fg-yellow { color: #e3c800 !important; }
-.fg-amber { color: #f0a30a !important; }
-.fg-orange { color: #fa6800 !important; }
-.fg-red { color: #e51400 !important; }
-.fg-crimson { color: #b91c1c !important; }
-.fg-magenta { color: #d80073 !important; }
-.fg-pink { color: #db2777 !important; }
-.fg-purple { color: #6b21a8 !important; }
-.fg-violet { color: #aa00ff !important; }
-.fg-indigo { color: #1e293b !important; }
-.fg-blue { color: #0078d4 !important; }
-.fg-cobalt { color: #0050ef !important; }
-.fg-navy { color: #1e3a8a !important; }
-.fg-steel { color: #647687 !important; }
-.fg-mauve { color: #76608a !important; }
-.fg-taupe { color: #87794e !important; }
-.fg-brown { color: #825a2c !important; }
-.fg-gray { color: #605e5c !important; }
-.fg-dark { color: #201f1e !important; }
-.fg-white { color: #ffffff !important; }
-.fg-primary { color: var(--primary) !important; }
-
-/* Global Reset */
-html {
-  scroll-behavior: smooth;
-}
-
-[id] {
-  scroll-margin-top: 16px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font-family);
-  background-color: var(--bg);
-  color: var(--text-main);
-  font-size: 13.5px;
-  line-height: 1.4;
-  min-height: 100vh;
-  position: relative;
-  padding-bottom: 48px; /* space for docked messages */
-}
-
-a {
-  color: var(--primary);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-/* ==========================================================================
-   Top Hero Header
-   ========================================================================== */
-.hero-header {
-  position: relative;
-  z-index: 100;
-  background-color: var(--hero-bg, #d7ecfa);
-  background-image: var(--hero-gradient, linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%));
-  background-repeat: no-repeat;
-  background-position: top center;
-  color: var(--text-main);
-  padding: 16px 36px 24px 36px;
-  border-bottom: none;
-}
-
-body.theme-federal .hero-header,
-body.theme-default .hero-header {
-  background-color: #d7ecfa;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-}
-
-body.theme-executive .hero-header {
-  background-color: #dbeafe;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #93b7eb 0%, #b2cef4 18%, #cbdffa 38%, #e2edfd 65%, #f3f7fe 86%, #ffffff 100%);
-}
-
-body.theme-treasury .hero-header {
-  background-color: #ccfbf1;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #6ee7b7 0%, #99f6e4 18%, #bbf7ec 38%, #dcfbf5 65%, #f0fdfa 86%, #ffffff 100%);
-}
-
-body.theme-work .hero-header {
-  background-color: #f3e8ff;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #d8b4fe 0%, #e5ccff 18%, #eee0ff 38%, #f6efff 65%, #faf6ff 86%, #ffffff 100%);
-}
-
-body.theme-healthcare .hero-header {
-  background-color: #ffe4e6;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fda4af 0%, #fecdd3 18%, #fedfe3 38%, #ffeef0 65%, #fff7f8 86%, #ffffff 100%);
-}
-
-body.theme-education .hero-header {
-  background-color: #fef08a;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fef08a 0%, #fef9c3 18%, #fefce8 38%, #fffbeb 65%, #fffdf5 86%, #ffffff 100%);
-}
-
-body.theme-domestic .hero-header {
-  background-color: #e2e8f0;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #94a3b8 0%, #b6c2d1 18%, #cbd5e1 38%, #e2e8f0 65%, #f1f5f9 86%, #ffffff 100%);
-}
-
-body.theme-external .hero-header {
-  background-color: #fce7f3;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #f472b6 0%, #f9a0ce 18%, #fbcfe8 38%, #fce4f2 65%, #fdf2f8 86%, #ffffff 100%);
-}
-
-body.theme-environment .hero-header {
-  background-color: #dcfce7;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #86efac 0%, #aaf2c3 18%, #c7f7d7 38%, #e1fbe9 65%, #f2fdf6 86%, #ffffff 100%);
-}
-
-body.theme-propaganda .hero-header {
-  background-color: #ffedd5;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fdba74 0%, #fecd99 18%, #fedebb 38%, #ffeedd 65%, #fff7ef 86%, #ffffff 100%);
-}
-
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  overflow: visible;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-}
-
-.brand a, .brand span {
-  color: var(--primary);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand a {
-  position: relative;
-  padding: 0;
-  color: var(--primary);
-  background: linear-gradient(
-    110deg,
-    var(--primary) 0%,
-    var(--primary) 35%,
-    #ffffff 50%,
-    var(--primary) 65%,
-    var(--primary) 100%
-  );
-  background-size: 300% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.brand a:hover {
-  text-decoration: none;
-  animation: brandShine 0.5s ease-out forwards;
-}
-
-@keyframes brandShine {
-  0% {
-    background-position: 100% 0;
-  }
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-.brand [class*="mif-"] {
-  font-size: 18px;
-  display: inline-block;
-  line-height: 1;
-}
-
-.top-right {
-  display: flex;
-  align-items: center;
-  gap: 6px !important;
-}
-
-.search-box {
-  display: inline-flex;
-  align-items: center;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: width 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-
-.search-box:focus-within {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 1px var(--primary);
-}
-
-.search-box input {
-  border: none;
-  outline: none;
-  padding: 6px 10px;
-  font-size: 12.5px;
-  width: auto;
-  min-width: 50px;
-  max-width: 380px;
-  field-sizing: content;
-  font-family: inherit;
-  color: var(--text-main);
-  background: transparent;
-  transition: width 0.12s ease;
-}
-
-.search-box button {
-  background: transparent;
-  border: none;
-  padding: 6px 10px;
-  color: #605e5c;
-  cursor: pointer;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.search-box button:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-}
-
-.top-icons {
-  display: none !important;
-}
-
-.top-icons span {
-  cursor: pointer;
-  opacity: 0.9;
-  transition: opacity 0.15s ease, color 0.15s ease;
-}
-
-.top-icons span:hover {
-  opacity: 1;
-  color: var(--primary);
-}
-
-.user-profile-btn,
-.user-profile-menu {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  padding: 5px 12px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  border-radius: 2px;
-  color: var(--hero-brand-color, #14405c);
-  transition: all 0.15s ease;
-  user-select: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-
-.user-profile-btn:hover,
-.user-profile-menu:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  text-decoration: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-.user-profile-btn .mif-user,
-.user-profile-menu .mif-user {
-  color: var(--primary) !important;
-  font-size: 14px;
-}
-
-.user-profile-menu .mif-arrow-drop-down {
-  color: var(--hero-sub-color, #4b6b82);
-  font-size: 14px;
-  transition: transform 0.2s ease, color 0.15s ease;
-}
-
-.user-profile-menu.open .mif-arrow-drop-down {
-  transform: rotate(180deg);
-  color: var(--primary);
-}
-
-.user-profile-menu img {
-  width: 28px !important;
-  height: 28px !important;
-  max-width: 28px !important;
-  max-height: 28px !important;
-  border-radius: 2px;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  object-fit: contain;
-  background: #ffffff;
-  display: block;
-}
-
-.user-profile-menu .user-dropdown {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: 100%;
-  margin-top: 6px;
-  background: #fff;
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-  border-radius: 2px;
-  width: 210px;
-  z-index: 10000;
-  padding: 6px 0;
-}
-
-.user-profile-menu.open .user-dropdown,
-.user-profile-menu:focus-within .user-dropdown {
-  display: block;
-}
-
-.user-profile-menu .user-dropdown::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 0;
-  right: 0;
-  height: 10px;
-}
-
-.user-dropdown .user-dropdown-header {
-  padding: 6px 14px;
-  font-size: 11px;
-  color: var(--text-muted);
-  text-transform: lowercase;
-  font-weight: 700;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 4px;
-}
-
-.user-dropdown a {
-  display: block;
-  padding: 6px 14px;
-  color: var(--text-main);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.user-dropdown a:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-  text-decoration: none;
-}
-
-.hero-content h1 {
-  font-size: 28px;
-  font-weight: 300;
-  margin-bottom: 4px;
-  letter-spacing: -0.5px;
-  color: var(--hero-title-color, #14405c);
-}
-
-.hero-content p {
-  font-size: 13.5px;
-  color: var(--hero-sub-color, #3f6579);
-  margin-bottom: 4px;
-}
-
-.hero-breadcrumbs {
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12.5px;
-  font-style: normal;
-  color: var(--hero-sub-color, #3f6579);
-}
-
-.hero-breadcrumbs a {
-  color: var(--primary);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 500;
-  transition: text-decoration 0.15s ease;
-}
-
-.hero-breadcrumbs a:hover {
-  text-decoration: underline;
-}
-
-.hero-breadcrumbs .bc-sep {
-  opacity: 0.6;
-  font-size: 11px;
-  user-select: none;
-  color: var(--hero-sub-color, #3f6579);
-}
-
-/* ==========================================================================
-   Sub-Navigation Bar
-   ========================================================================== */
-.subnav {
-  background: #fff;
-  border-bottom: 1px solid var(--border);
-  padding: 0 36px;
-  display: flex;
-  gap: 28px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.subnav a {
-  color: var(--text-main);
-  padding: 12px 2px;
-  font-size: 13.5px;
-  text-decoration: none;
-  display: inline-block;
-  position: relative;
-  white-space: nowrap;
-}
-
-.subnav a.active {
-  font-weight: 600;
-  border-bottom: 3px solid var(--primary);
-  color: var(--primary);
-}
-
-.subnav a:hover:not(.active) {
-  color: var(--primary);
-}
-
-/* ==========================================================================
-   Main Content Grid
-   ========================================================================== */
-.main-wrapper {
-  max-width: 1200px;
-  margin: 20px auto;
-  padding: 0 20px;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 20px;
-}
-
-.left-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Standard Card */
-.card,
-.ol-card,
-section.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 20px 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-}
-
-.card h2,
-.ol-card h2,
-section.card h2 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 12px;
-  color: var(--primary);
-}
-
-.card h3,
-.ol-card h3,
-section.card h3 {
-  font-size: 14.5px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.card h4,
-.ol-card h4,
-section.card h4 {
-  font-size: 13px;
-  font-weight: 600;
-  color: #333;
-  margin: 12px 0 8px 0;
-}
-
-/* ==========================================================================
-   Sovereign Portals, Registries & Document Dockets
-   ========================================================================== */
-.sovereign-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.docket-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px;
-  background: #fbfcfd;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
-  border-radius: 2px;
-  margin-bottom: 10px;
-}
-
-.docket-entry:last-child {
-  margin-bottom: 0;
-}
-
-.docket-entry-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.docket-entry-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--primary);
-  text-decoration: none;
-}
-
-.docket-entry-title:hover {
-  text-decoration: underline;
-}
-
-.docket-entry-body {
-  font-size: 12.5px;
-  color: var(--text-main);
-  line-height: 1.45;
-}
-
-.docket-entry-meta {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.ol-proclamation-card {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--primary);
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  border-radius: 2px;
-}
-
-/* ==========================================================================
-   Universal Component Utilities (Tables, Forms, Modals, Badges, Metrics)
-   ========================================================================== */
-
-/* Badges */
-.badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 2px;
-  text-transform: lowercase;
-  letter-spacing: 0.3px;
-}
-
-.badge-primary { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-.badge-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-.badge-warning { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-.badge-danger  { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-.badge-neutral { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 2px;
-  cursor: pointer;
-  border: 1px solid transparent;
-  font-family: inherit;
-  text-decoration: none;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  filter: brightness(0.92);
-  text-decoration: none;
-}
-
-.btn-secondary {
-  background: var(--accent-btn);
-  color: #fff;
-}
-
-.btn-secondary:hover {
-  background: var(--accent-btn-hover);
-  text-decoration: none;
-}
-
-.btn-outline {
-  background: #fff;
-  border-color: var(--border-dark);
-  color: var(--text-main);
-}
-
-.btn-outline:hover {
-  background: #f7f7f7;
-  text-decoration: none;
-}
-
-.btn-sm {
-  padding: 4px 8px;
-  font-size: 11.5px;
-}
-
-/* Data Tables */
-.data-table-container {
-  width: 100%;
-  overflow-x: auto;
-  margin: 12px 0;
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-  text-align: left;
-}
-
-.data-table th {
-  background: #f8fafc;
-  border-bottom: 2px solid var(--border);
-  padding: 8px 10px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.data-table td {
-  border-bottom: 1px solid #f1f5f9;
-  padding: 8px 10px;
-  color: var(--text-main);
-}
-
-.data-table tr:hover td {
-  background: #fbfcfd;
-}
-
-/* Forms & Inputs */
-.form-group {
-  margin-bottom: 12px;
-}
-
-.form-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.form-input, .form-select, .form-textarea {
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--border-dark);
-  border-radius: 2px;
-  font-size: 13px;
-  font-family: inherit;
-  background: #fff;
-  color: var(--text-main);
-  outline: none;
-}
-
-.form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color: var(--primary);
-}
-
-/* Department Tool Cards */
-.dept-card {
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 14px;
-  margin-bottom: 14px;
-  background: #fff;
-  transition: box-shadow 0.15s ease;
-}
-
-.dept-card:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-.dept-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 8px;
-}
-
-.dept-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.dept-mandate {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  line-height: 1.45;
-}
-
-.dept-tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.dept-tool-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 2px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.dept-tool-item h4 {
-  margin: 0 0 4px 0;
-  font-size: 13px;
-  color: var(--text-main);
-}
-
-.dept-tool-item p {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-  flex: 1;
-}
-
-/* Metric / Telemetry Cards */
-.telemetry-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.metric-box {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 10px;
-  text-align: center;
-}
-
-.metric-box .metric-val {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 2px;
-}
-
-.metric-box .metric-lbl {
-  font-size: 11px;
-  text-transform: lowercase;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* Quick Nav Sidebar List */
-.sidebar-nav-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sidebar-nav-list a {
-  display: block;
-  padding: 6px 10px;
-  font-size: 12.5px;
-  color: var(--text-main);
-  border-radius: 2px;
-  text-decoration: none;
-}
-
-.sidebar-nav-list a:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-}
-
-.sidebar-nav-list a.active {
-  background: #eef5fc;
-  font-weight: 600;
-  color: var(--primary);
-  border-left: 3px solid var(--primary);
-}
-
-/* Modal Dialog System */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 10000;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-overlay.active {
-  display: flex;
-}
-
-.modal-box {
-  background: #ffffff;
-  border-radius: 3px;
-  width: 100%;
-  max-width: 580px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border-dark);
-}
-
-.modal-header {
-  padding: 14px 18px;
-  background: #f8fafc;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modal-header h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-main);
-  margin: 0;
-}
-
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  color: #888;
-}
-
-.modal-close:hover {
-  color: #000;
-}
-
-.modal-body {
-  padding: 18px;
-}
-
-.modal-footer {
-  padding: 12px 18px;
-  background: #f8fafc;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.modal-result-box {
-  display: none;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 2px;
-  padding: 12px;
-  margin-top: 14px;
-  font-size: 12.5px;
-}
-
-.modal-result-box.active {
-  display: block;
-}
-
-/* Audio Player Widget (Ministry of Propaganda) */
-.radio-player-card {
-  background: #1c1917;
-  color: #fff;
-  border-radius: 2px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.radio-player-card h3 {
-  color: #fb923c;
-}
-
-.radio-stream-btn {
-  background: #ea580c;
-  color: #fff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 2px;
-  cursor: pointer;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.radio-stream-btn:hover {
-  background: #c2410c;
-}
-
-/* Compatibility Aliases for components */
-.ol-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
-.ol-modal-overlay.active { display: flex; }
-.ol-modal-dialog { background: #fff; border-radius: 3px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.25); border: 1px solid var(--border-dark); }
-.ol-modal-head { padding: 14px 18px; background: #f8fafc; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-.ol-modal-title { font-size: 16px; font-weight: 600; color: var(--text-main); }
-.ol-modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #888; }
-.ol-modal-close:hover { color: #000; }
-.ol-modal-foot { padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
-.ol-input, .ol-select, .ol-textarea { width: 100%; padding: 7px 10px; border: 1px solid var(--border-dark); border-radius: 2px; font-size: 13px; font-family: inherit; background: #fff; color: var(--text-main); outline: none; box-sizing: border-box; }
-.ol-input:focus, .ol-select:focus, .ol-textarea:focus { border-color: var(--primary); }
-.ol-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; font-size: 13px; font-weight: 500; border-radius: 2px; cursor: pointer; border: 1px solid var(--border-dark); background: #fff; color: var(--text-main); font-family: inherit; text-decoration: none; }
-.ol-btn:hover { background: #f7f7f7; text-decoration: none; }
-.ol-btn-primary { background: var(--primary); color: #fff; border-color: transparent; }
-.ol-btn-primary:hover { filter: brightness(0.92); color: #fff; }
-.ol-btn-sm { padding: 4px 8px; font-size: 11.5px; }
-.ol-badge-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 2px; text-transform: lowercase; letter-spacing: 0.3px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-.ol-badge-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-.ol-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.ol-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.ol-note { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 12px; font-size: 12.5px; color: var(--text-muted); }
-.ol-sidebox { background: var(--card-bg); border: 1px solid var(--border); border-radius: 2px; padding: 14px; margin-bottom: 14px; }
-.ol-sidebox h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-.ol-status-bubble { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; margin-bottom: 16px; font-size: 13px; border-radius: 2px; }
-.ol-status-date { font-style: normal; font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
-.ol-card-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 600; color: var(--primary); }
-.ol-title-link { font-size: 12px; font-weight: 500; }
-.ol-small { font-size: 12px; }
-.ol-muted { color: var(--text-muted); }
-.ol-mt-10 { margin-top: 10px; }
-.modal-telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
-.telemetry-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 2px; padding: 8px; text-align: center; }
-.telemetry-name { font-size: 11px; color: var(--text-muted); text-transform: lowercase; font-weight: 600; }
-.telemetry-val { font-size: 18px; font-weight: 700; color: var(--primary); margin: 2px 0; }
-.telemetry-sub { font-size: 11px; color: var(--text-light); }
-.modal-results-box { display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 2px; padding: 12px; margin: 12px 18px; font-size: 12.5px; }
-.modal-results-box.active { display: block; }
-#modal-dynamic-fields { padding: 14px 18px; }
-
-/* Responsive adjustments */
-@media (max-width: 800px) {
-  .main-wrapper {
-    grid-template-columns: 1fr;
-  }
-  .subnav {
-    overflow-x: auto;
-  }
-  .hero-header {
-    padding: 16px 20px 20px 20px;
-  }
-}
-
-/* ==========================================================================
-   Dedicated Uncluttered Sign In Page Layout (.auth-page-wrapper)
-   ========================================================================== */
-.auth-page-wrapper {
-  max-width: 440px;
-  width: 100%;
-  margin: 36px auto;
-  padding: 0 20px;
-  box-sizing: border-box;
-}
-
-.auth-card {
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border, #e1dfdd);
-  border-radius: 2px;
-  padding: 28px 30px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-}
-
-.auth-card-head h2 {
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: -0.3px;
-  color: var(--text-main, #201f1e);
-  margin-bottom: 6px;
-}
-
-.auth-card-head p {
-  font-size: 13px;
-  color: var(--text-muted, #605e5c);
-  margin-bottom: 18px;
-  line-height: 1.45;
-}
-
-.auth-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border, #e1dfdd);
-  margin-bottom: 20px;
-}
-
-.auth-tab {
-  flex: 1;
-  padding: 10px 12px;
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--text-muted, #605e5c);
-  cursor: pointer;
-  text-transform: lowercase;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.auth-tab.active {
-  color: var(--primary, #0078d4);
-  border-bottom-color: var(--primary, #0078d4);
-  font-weight: 600;
-}
-
-.auth-card-footer {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border, #e1dfdd);
-  font-size: 11.5px;
-  color: var(--text-light, #8a8886);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-/* ==========================================================================
-   Metro All-Lowercase Typography for Headings, Titles & Navigation
-   ========================================================================== */
-h1, h2, h3, h4, h5, h6,
-.brand a,
-.brand span,
-.hero-content h1,
-.hero-breadcrumbs a,
-.subnav a,
-.sidebar h3,
-.sidebar h4,
-.card h1,
-.card h2,
-.card h3,
-.card h4,
-.ol-card-title,
-.ol-card-title span,
-.sovereign-card h3,
-.docket-entry-title,
-.docket-entry-header strong,
-.sidebar-nav-list a,
-.side-nav-item,
-.side-nav-group-title,
-.side-nav-heading,
-.side-nav-group a,
-.ol-title-link,
-.dept-title,
-.dept-tool-item h4,
-.data-table th,
-.ol-table th,
-th,
-.badge,
-.ol-badge-tag,
-.btn,
-.ol-btn,
-button,
-.telemetry-name,
-.metric-lbl,
-.user-dropdown a,
-.user-dropdown-header,
-.ol-proclamation-card div:first-child {
-  text-transform: lowercase;
-}
-
-.ol-card-title .ol-badge-tag, .docket-entry-header .ol-badge-tag { display: none !important; }
-
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js?v=20261020_v5" defer></script>
-  <script src="js/sangaia-live.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The United Provinces of Sangaia</title>
+<meta name="claude:search" content="The website of the United Provinces of Sangaia, with pages on its government, five provinces, ministry services, and citizenship. A single page with animated section changes, set in Noto Serif Display on deep green and white.">
+<meta name="description" content="Official site of the United Provinces of Sangaia: government, provinces, public services and citizenship.">
+<link rel="icon" href="assets/seal.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&amp;family=Noto+Serif+Display:wght@300;400;500&amp;display=swap">
+<style>
+:root{--bg:#f7fbfb;--ink:#0c1b1c;--mute:#4f6364;--line:#d3e3e3;--soft:#e6f2f2;--deep:#0f4648;--blue:#73ced0;--link:#12696c;--on-deep:#f1fafa;
+--serif:"Noto Serif Display",Georgia,serif;--sans:"Noto Sans",system-ui,sans-serif;--pad:clamp(20px,5vw,72px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#081516;--ink:#e6f2f2;--mute:#97b0b1;--line:#1f3b3d;--soft:#102527;--deep:#10484a;--link:#73ced0}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,5.8rem);font-weight:300}
+h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+h3{font-size:1.45rem;line-height:1.2}
+p{max-width:64ch;text-wrap:pretty}
+.lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--mute);margin-top:20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:8px 14px}
+
+header{position:sticky;top:0;z-index:5;isolation:isolate;display:flex;align-items:center;gap:24px;padding:0 var(--pad);height:68px;background:var(--bg);border-bottom:1px solid var(--line);view-transition-name:header}
+.brand{display:flex;align-items:center;gap:12px;font:500 1.35rem var(--serif);color:var(--ink);text-decoration:none}
+.mark{width:36px;height:36px;border-radius:50%;background:#fff}
+.mark{transition:margin .35s ease}
+[data-route=home] .mark{visibility:hidden;margin-right:-48px}
+nav{margin-left:auto;display:flex;position:relative;height:100%;overflow-x:auto;scrollbar-width:none}
+nav a{display:flex;align-items:center;padding:0 14px;color:var(--mute);text-decoration:none;white-space:nowrap;font-size:.93rem;transition:color .2s}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+#ink{position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--blue);transition:transform .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1)}
+@media(max-width:860px){header{flex-wrap:wrap;height:auto;gap:0;padding-top:10px}.brand{font-size:1.15rem}nav{order:3;width:calc(100% + var(--pad)*2);margin:4px calc(var(--pad)*-1) 0;padding:0 calc(var(--pad) - 12px);height:44px}nav a{padding:0 12px}}
+
+main{view-transition-name:view;background:var(--bg);min-height:80vh}
+.js [data-view]:not(.on){display:none}
+.wrap{padding:clamp(48px,8vw,104px) var(--pad)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) var(--pad)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>div>p+p{margin-top:14px}
+.head{padding:clamp(48px,8vw,104px) var(--pad) clamp(32px,5vw,56px)}
+.btn{display:inline-block;padding:13px 24px;border:1px solid currentColor;border-radius:3px;text-decoration:none;font-weight:700;font-size:.93rem;color:var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.hero{background:var(--deep);color:var(--on-deep);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:40px;padding:clamp(48px,8vw,112px) var(--pad)}
+.hero p{font-size:1.2rem;margin-top:26px;max-width:46ch;opacity:.86}
+.hero .btn{color:var(--on-deep)}.hero .btn:hover{background:var(--on-deep);color:var(--deep)}
+.hero .btn.main{background:var(--blue);border-color:var(--blue);color:#062627}.hero .btn.main:hover{background:#96dcde;color:#062627}
+.seal{width:min(100%,440px);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;background:#fff;padding:5px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.seal{width:min(62vw,300px);grid-row:1}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;border-bottom:1px solid var(--line)}
+.facts li{padding:32px var(--pad) 36px;padding-right:20px;border-left:1px solid var(--line)}
+.facts li:first-child{border:0}
+.facts b{display:block;font:300 clamp(2.2rem,4vw,3.4rem)/1.1 var(--serif)}
+.facts span{color:var(--mute);font-size:.92rem}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
+.banner{display:block;width:100%;height:clamp(200px,30vw,400px);object-fit:cover}
+
+.rows{list-style:none}
+.rows>li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.rows>li:first-child{border-top:0;padding-top:0}
+@media(max-width:560px){.rows>li{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 56px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;font:500 1.05rem var(--serif)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:36px;bottom:4px;width:1px;background:var(--line)}
+blockquote{font:300 clamp(1.5rem,2.8vw,2.3rem)/1.35 var(--serif);max-width:34ch}
+cite{display:block;margin-top:18px;font:normal .92rem var(--sans);color:var(--mute)}
+.band{background:var(--deep);color:var(--on-deep);padding:clamp(56px,8vw,104px) var(--pad)}
+.band cite{color:inherit;opacity:.7}
+
+.bar{display:flex;gap:3px;padding:0 var(--pad)}
+.bar button{flex:var(--p) 1 0;min-width:0;height:clamp(120px,22vw,240px);border:0;cursor:pointer;background:var(--soft);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:clamp(8px,1.4vw,18px);transition:background .3s,color .3s,flex-grow .5s}
+.bar button[aria-selected=true]{background:var(--deep);color:var(--on-deep)}
+.bar strong{font:400 clamp(1rem,2.2vw,1.9rem)/1.1 var(--serif);max-width:100%;overflow-wrap:anywhere}
+.bar small{opacity:.75}
+@media(max-width:900px){.bar{flex-direction:column}.bar button{flex:none;height:auto;min-height:58px;width:calc(40% + var(--p)/2410*60%)}.bar strong{font-size:1.15rem}}
+#detail{padding:32px var(--pad) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+#detail dt{color:var(--mute);font-size:.85rem}#detail dd{font:400 1.3rem/1.35 var(--serif)}
+#detail.swap{animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:.9rem;margin-top:12px;max-width:64ch}
+
+.search{display:block;width:100%;max-width:520px;margin-top:32px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 var(--pad) 80px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;padding:24px;background:var(--deep);color:var(--on-deep);text-decoration:none;border-radius:3px;transition:background .25s,color .25s}
+.tile:hover,.tile:focus-visible{background:var(--blue);color:#062627}
+.tile h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.tile span{font-size:.93rem;opacity:.85}
+.tile small{font-size:.85rem}
+mark{background:var(--blue);color:#062627}.tile:hover mark{background:#fff}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding:40px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:16px 32px;font-size:.92rem}
+footer span{margin-right:auto;color:var(--mute)}
+
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-old(view){animation:out .25s ease both}
+::view-transition-new(view){animation:in .55s .12s cubic-bezier(.2,.7,.1,1) both}
+@keyframes out{to{opacity:0;transform:translateX(calc(var(--dir,1)*-32px))}}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--dir,1)*48px))}}
+::view-transition-old(view),::view-transition-new(view){height:auto;mix-blend-mode:normal}
+::view-transition-group(view){animation:none}
+::view-transition-group(header){z-index:2}
+::view-transition-old(header){display:none}
+::view-transition-new(header){animation:none}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.className='js'</script>
 </head>
-<body class="theme-federal">
-
-  <!-- Top Hero Header -->
-  <header class="hero-header">
-    <div class="top-bar">
-      <div class="brand">
-        <a href="/index.html"><span class="mif-home"></span> sangaia</a>
-      </div>
-      <div class="top-right">
-        <form class="search-box" action="/services.html" method="get">
-          <input type="text" name="q" placeholder="search anything" />
-          <button type="submit" aria-label="Search"><span class="mif-search"></span></button>
-        </form>
-        
-        <a href="/id/" class="user-profile-btn unauthenticated" id="userProfileMenu" title="sign in to sangaia id">
-          <span class="mif-user"></span>
-          <span>sign in</span>
-        </a>
-      </div>
-    </div>
-    <div class="hero-content">
-      <h1>the united provinces of sangaia</h1>
-      <p>official sovereign gateway &bull; the aeretocracy &bull; unified public service platform</p>
-    </div>
-  </header>
-
-  <!-- Navigation Bar -->
-  <nav class="subnav">
-    <a href="/index.html" class="active">home</a>
-    <a href="/services.html">services</a>
-    <a href="/government.html">government</a>
-    <a href="/about.html">the aeretocrat</a>
-    <a href="/citizenship.html">citizenship</a>
-    <a href="/societal_press.html">societal press</a>
+<body data-route="home">
+<a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to content</a>
+<header>
+  <a class="brand" href="#home"><img class="mark" src="assets/seal.webp" alt="" width="36" height="36">Sangaia</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#government">Government</a><a href="#provinces">Provinces</a><a href="#services">Services</a><a href="#citizenship">Citizenship</a><i id="ink"></i>
   </nav>
+</header>
+<main id="content" tabindex="-1">
 
-  <!-- Content Grid -->
-  <main class="main-wrapper">
-    <!-- Left Column: Primary Content -->
-    <div class="left-col">
-
-    <div class="ol-proclamation-card" id="overview">
-        <div style="font-weight:600; color:var(--primary); margin-bottom:4px;">federal gateway proclamation</div>
-        <div>welcome to sangaia: the unified sovereign gateway for all public services, interprovincial coordination, and constitutional identity across the five united provinces.</div>
+<section data-view="home" class="on" aria-label="Home">
+  <div class="hero">
+    <div>
+      <h1>The United Provinces of Sangaia</h1>
+      <p>Five provinces under one constitution, with free healthcare, free education and a $25 minimum wage.</p>
+      <div class="btns"><a class="btn main" href="#citizenship">Become a citizen</a><a class="btn" href="#services">Find a service</a></div>
     </div>
-
-    <!-- Official Aeretocracy Overview Card -->
-    <div class="ol-card">
-        <div class="ol-card-title">
-            <span>executive federal overview</span>
-        </div>
-        <p>Sangaia is an Aeretocracy. Sangaia unites five autonomous provinces—<strong>New Jasper, New Madison, Liveland, Sentinel, and Columbia</strong>—providing universal public services, guaranteed living wages ($25.00/hr floor), a constitutional $15 Billion debt ceiling, and tuition-free education and healthcare.</p>
-        <div class="ol-grid-3" style="margin-top:12px;">
-            <div style="background:#f8fafc; border:1px solid #e1dfdd; border-radius:2px; padding:10px; text-align:center;">
-                <div style="font-size:11px; color:#605e5c; text-transform:lowercase; font-weight:600;">sovereign currency</div>
-                <div style="font-size:18px; font-weight:700; color:#0078d4; margin:4px 0;">$ (dollar)</div>
-                <div style="font-size:11px; color:#8a8886;">$15B debt ceiling</div>
-            </div>
-            <div style="background:#f8fafc; border:1px solid #e1dfdd; border-radius:2px; padding:10px; text-align:center;">
-                <div style="font-size:11px; color:#605e5c; text-transform:lowercase; font-weight:600;">statutory wage floor</div>
-                <div style="font-size:18px; font-weight:700; color:#0078d4; margin:4px 0;">$25.00 / hr</div>
-                <div style="font-size:11px; color:#8a8886;">universal living wage</div>
-            </div>
-            <div style="background:#f8fafc; border:1px solid #e1dfdd; border-radius:2px; padding:10px; text-align:center;">
-                <div style="font-size:11px; color:#605e5c; text-transform:lowercase; font-weight:600;">universal healthcare</div>
-                <div style="font-size:18px; font-weight:700; color:#0078d4; margin:4px 0;">100% coverage</div>
-                <div style="font-size:11px; color:#8a8886;">$0 out-of-pocket point-of-service</div>
-            </div>
-        </div>
+    <img class="seal" src="assets/seal.webp" alt="Seal of Sangaia: a three-pointed sheaf of wheat under a star, inside a laurel wreath" width="720" height="720">
+  </div>
+  <ul class="facts">
+    <li><b>$25</b><span>minimum wage per hour</span></li>
+    <li><b>$0</b><span>paid at the doctor, ER or pharmacy</span></li>
+    <li><b>$15B</b><span>limit on federal debt</span></li>
+    <li><b>5</b><span>provinces, ~603,400 people</span></li>
+  </ul>
+  <div class="split">
+    <h2>A government where no one is above the law</h2>
+    <div>
+      <p>Sangaia is an Aeretocracy. An Aeretocrat leads the executive, a Body of Electives makes law and a United Judiciary checks both against the constitution.</p>
+      <p>No official can break that constitution, the Aeretocrat included.</p>
+      <div class="btns"><a class="btn" href="#government">How government works</a></div>
     </div>
+  </div>
+  <img class="banner" src="assets/banner.webp" alt="Green leaves on thin branches against a clear blue sky" loading="lazy" width="1600" height="417">
+</section>
 
-    <!-- 3D Flip Provincial Showcase -->
-    <div class="ol-card" id="showcase" style="padding:0; overflow:hidden;">
-        <div style="position:relative; height:240px; background:#2a3b4c; overflow:hidden;">
-            <img src="/images/plants_banner.jpg" alt="Sangaia Landscape" style="width:100%; height:100%; object-fit:cover; opacity:0.9;">
-            <div style="position:absolute; bottom:0; left:0; right:0; padding:16px 20px; background:linear-gradient(transparent, rgba(15,23,42,0.85)); color:#ffffff;">
-                <h2 style="color:#ffffff; font-size:22px; margin:0;">pristine biomes of the five provinces</h2>
-                <p class="ol-small" style="color:#e2e8f0; margin:4px 0 0;">new jasper &bull; new madison &bull; liveland &bull; sentinel &bull; columbia</p>
-            </div>
-        </div>
-    </div>
+<section data-view="government" aria-labelledby="h-gov">
+  <div class="head"><h1 id="h-gov">Government</h1><p class="lede">Power is split between three branches. The constitution sits above all of them.</p></div>
+  <div class="split"><h2>Three branches</h2><ul class="rows">
+    <li><h3>The Aeretocrat</h3><p>Leads the executive, directs foreign treaties and oversees trade between provinces. Serves for life unless lawfully removed, with a Cabinet whose terms run up to 25 years.</p></li>
+    <li><h3>Body of Electives</h3><p>The legislature, with at most 800 representatives elected every six years. Seats match each party's share of the national vote, so 34% of the vote wins 34% of the seats.</p></li>
+    <li><h3>United Judiciary</h3><p>Nine justices chosen by the provincial Electoral Bodies. Terms last 15 years, up to three terms. Its power of judicial review can never be amended away.</p></li>
+  </ul></div>
+  <div class="split"><div><h2>The office of the Aeretocrat</h2></div><div>
+    <p>The title joins the Greek words for virtue and power. The Aeretocrat takes office when a predecessor dies or is removed, chosen through the Dual Mandate of the Bureaucracy and the People.</p>
+    <p>Relatives of the previous two Aeretocrats, by blood or marriage, may not run.</p>
+    <p>Until a successor is chosen, the highest appointed official serves as High Steward. The High Steward handles defense and commerce, but cannot change the constitution or run for the office.</p>
+  </div></div>
+  <div class="band"><blockquote>“I swear by the enduring soil of Sangaia, the dignity of its citizens, and the eternal supremacy of virtue over avarice, to defend the charter of the Aeretocracy, reject foreign bondage, preserve the common wealth, and govern solely for the flourishing of our people.”<cite>Oath of office of the Aeretocrat</cite></blockquote></div>
+  <div class="split"><div><h2>How a law passes</h2></div><ol class="steps">
+    <li><h3>Proposal</h3><p>Citizens by petition, the Body of Electives or the Aeretocrat may propose it.</p></li>
+    <li><h3>Provinces vote</h3><p>Three quarters of the provincial Electoral Bodies must agree, which means four of the five.</p></li>
+    <li><h3>Body of Electives votes</h3><p>Nine tenths of representatives must support it.</p></li>
+    <li><h3>The Aeretocrat decides</h3><p>Accept it into law, veto it, or pause it for further thought.</p></li>
+  </ol></div>
+  <div class="split"><h2>Changing the constitution</h2><div>
+    <p>An amendment needs nine tenths of the Electoral Body in every province, then nine tenths of the Body of Electives, then three quarters of the Aeretocrat and Cabinet acting together.</p>
+    <div class="btns"><a class="btn" href="https://sangaia.org/media/TUPOS-V.pdf">Read the constitution (PDF)</a></div>
+  </div></div>
+</section>
 
-    <!-- Aeretocracy Vision Card -->
-    <div class="ol-card">
-        <div class="ol-card-title">
-            <span>better for everyone. including you.</span>
-        </div>
-        <p>Sangaia is established to resolve the failures of legacy commercial regimes. Offering accessible land, guaranteed living wages ($25.00/hr floor), a strict constitutional debt ceiling ($15B), and free universal healthcare and education, Sangaia is united across five distinct provincial territories designed for clarity, virtue, and prosperity.</p>
-        <p>Sangaia strives to advance civic virtue and public dignity each day, inviting every citizen and prospective migrant to contribute to our shared Commonwealth.</p>
-    </div>
+<section data-view="provinces" aria-labelledby="h-prov">
+  <div class="head"><h1 id="h-prov">Five provinces</h1><p class="lede">Each is sized here by population. Choose one to see its capital, director and work.</p></div>
+  <div class="bar" role="tablist" aria-label="Provinces"></div>
+  <dl id="detail" role="tabpanel" aria-live="polite"></dl>
+  <div class="split"><div><h2>What a province runs</h2></div><div>
+    <p>Each province elects a District Director every six years. It runs its own motor vehicle department and courts, sets provincial taxes, builds infrastructure and may keep one defensive military branch per district.</p>
+    <p>If a provincial law violates constitutional rights, the Aeretocrat can suspend it with a Writ of Hindered Lawmaking.</p>
+  </div></div>
+  <div class="split"><h2>Survey map</h2><figure><a href="assets/map.webp" target="_blank" rel="noopener"><img src="assets/map.webp" loading="lazy" width="1600" height="1236" alt="Hand-drawn map showing New Madison, New Live Oak, Hornet's Point, the Backroads and Crossroad Plains"></a><figcaption>Select the map to see it full size.</figcaption></figure></div>
+</section>
 
-    <!-- The Aeretocracy Framework Card -->
-    <div class="ol-card" id="aeretocracy">
-        <div class="ol-card-title">
-            <span>reinvented politics. constitutionally ruled.</span>
-            <a class="ol-title-link" href="/government.html">learn about government &rarr;</a>
-        </div>
-        <p>Sangaia has pioneered a constitutional form of government: <strong>The Aeretocracy</strong>. Built upon the Rule of Law and the Dual Mandate, legislative power is vested in the Body of Electives through strict proportional representation of political associations (⎰4.gs.boe ℶ2), while judicial supremacy is guarded by the United Judiciary under unamendable Judicial Review.</p>
-        <p>Sangaia provides familiar civic liberties with ironclad constitutional protections: <strong>It is structured so that no official—not even the Aeretocrat—can break the law</strong>.</p>
-    </div>
+<section data-view="services" aria-labelledby="h-serv">
+  <div class="head"><h1 id="h-serv">Services</h1><p class="lede">Nine ministries handle public services. Search for what you need or choose a ministry.</p>
+    <label><span class="skip">Search services</span><input class="search" id="q" type="search" placeholder="Search, for example tax or visa" autocomplete="off"></label>
+    <p id="none" role="status" hidden>No service matches that. Try a shorter word, such as “visa” or “tax”.</p></div>
+  <div class="tiles" id="mins"></div>
+</section>
 
-    <!-- 9 Federal Ministries Grid -->
-    <div class="ol-card" id="ministries">
-        <div class="ol-card-title">
-            <span>the nine federal ministries of sangaia</span>
-            <a class="ol-title-link" href="/services.html">view all 72+ services &rarr;</a>
-        </div>
-        <div class="ol-grid-3">
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-cabinet mif-2x fg-navy"></span>
-                    <strong style="color:#1e3a8a; font-size:14.5px;">executive</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">Aeretocrat's Journal, Cabinet, National Budget &amp; Decrees.</p>
-                <a href="https://executive.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-coins mif-2x fg-teal"></span>
-                    <strong style="color:#0f766e; font-size:14.5px;">treasury</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">$15B Debt Ceiling, Uniform Taxes, Sangaian Dollar &amp; Audits.</p>
-                <a href="https://treasury.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-hammer mif-2x fg-purple"></span>
-                    <strong style="color:#6b21a8; font-size:14.5px;">work</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">Living Wage ($25/hr), Job Board &amp; Guild Rights.</p>
-                <a href="https://work.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-medkit mif-2x fg-crimson"></span>
-                    <strong style="color:#b91c1c; font-size:14.5px;">healthcare</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">100% Free Universal Healthcare &amp; ER Capacity.</p>
-                <a href="https://healthcare.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-school mif-2x fg-amber"></span>
-                    <strong style="color:#d97706; font-size:14.5px;">education</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">Tuition-Free Universities, Textbooks &amp; Teachers.</p>
-                <a href="https://education.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-location-city mif-2x fg-indigo"></span>
-                    <strong style="color:#1e293b; font-size:14.5px;">domestic affairs</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">Provincial Relations, Trade, DMV &amp; Highways.</p>
-                <a href="https://domesticaffairs.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-earth mif-2x fg-pink"></span>
-                    <strong style="color:#db2777; font-size:14.5px;">external affairs</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">Worldwide Travel Advisories, Treaties &amp; Embassies.</p>
-                <a href="https://externalaffairs.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-tree mif-2x fg-forest"></span>
-                    <strong style="color:#15803d; font-size:14.5px;">environment</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">Weather in &deg;Пт, Biome Funds &amp; 3.4M Trees Planted.</p>
-                <a href="https://environment.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-            <div class="ol-card" style="margin-bottom:0; background:#fbfcfd;">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                    <span class="mif-broadcast mif-2x fg-orange"></span>
-                    <strong style="color:#ea580c; font-size:14.5px;">propaganda</strong>
-                </div>
-                <p class="ol-small ol-muted" style="margin:4px 0 8px;">State TV, Live Radio Stream, Press &amp; Churches.</p>
-                <a href="https://propaganda.sangaia.org/" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">portal &rarr;</a>
-            </div>
-        </div>
-    </div>
-    
-    </div>
+<section data-view="citizenship" aria-labelledby="h-cit">
+  <div class="head"><h1 id="h-cit">Citizenship</h1><p class="lede">Open to anyone who meets the same requirements, whatever their race, ethnicity, origin or belief.</p>
+    <div class="btns"><a class="btn" href="https://sangaia.org/literacy_test.html">Take the 40-question exam</a><a class="btn" href="https://sangaia.org/application.html">Apply for citizenship</a></div></div>
+  <div class="split"><h2>Three ways in</h2><ul class="rows">
+    <li><h3>Birth</h3><p>Anyone born in Sangaia or its territories is a citizen.</p></li>
+    <li><h3>Descent</h3><p>So is a child of Sangaian citizens who hold citizenship when the child is born.</p></li>
+    <li><h3>Naturalization</h3><p>Anyone aged 13 or over may apply. You need a lawful name, a clean criminal record and no outstanding warrants or international bounties.</p></li>
+  </ul></div>
+  <div class="split"><h2>How to naturalize</h2><ol class="steps">
+    <li><h3>Pass the exams</h3><p>Score at least 80% in every category of the citizenship exam, and pass one of the language exams.</p></li>
+    <li><h3>Live or work here</h3><p>Spend at least six months living or employed in Sangaia.</p></li>
+    <li><h3>Take the oath</h3><p>You then receive your citizenship documents. Sangaia does not allow dual citizenship.</p></li>
+  </ol></div>
+  <div class="band"><blockquote>“I pledge my sole allegiance to these United Provinces, and unto which they recognize, one whole nation, under sanctity of the people, with the sacred liberties held by the people thereunto.”<cite>Oath of allegiance</cite></blockquote></div>
+  <div class="split"><h2>Your rights</h2><ul class="rows">
+    <li><h3>Conscience</h3><p>Hold your own beliefs.</p></li><li><h3>Expression</h3><p>Speak and publish.</p></li><li><h3>Discourse</h3><p>Debate public questions.</p></li>
+    <li><h3>Suffrage</h3><p>Vote for those who govern.</p></li><li><h3>Education</h3><p>Learn.</p></li><li><h3>Liberty</h3><p>Act freely, within just law.</p></li>
+    <li><h3>Due process</h3><p>No loss of life, liberty or property without a fair hearing.</p></li><li><h3>Privacy</h3><p>Protection from unreasonable search and seizure. Warrants need probable cause.</p></li>
+  </ul></div>
+  <div class="split"><h2>Your duties</h2><div>
+    <p>Voting in public elections is required by law, and citizens help run them fairly.</p>
+    <p>Citizenship ends if you renounce it, commit treason, obtain it by fraud or serve in a hostile foreign military without permission.</p>
+  </div></div>
+</section>
 
-    <!-- Right Column: Official Sidebar Widgets -->
-    <aside class="sidebar">
+</main>
+<footer><span>The United Provinces of Sangaia</span><a href="https://sangaia.org/application.html">Apply</a><a href="https://sangaia.org/media/TUPOS-V.pdf">Constitution</a></footer>
 
-      <div class="card">
-        <h3>the aeretocracy of sangaia</h3>
-        <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 8px;">federal executive gateway</p>
-        <ul class="sidebar-nav-list">
-          <li><a href="#overview" class="active"><span class="mif-chevron-right"></span> sovereign overview</a></li>
-<li><a href="#showcase"><span class="mif-chevron-right"></span> provincial showcase</a></li>
-<li><a href="#aeretocracy"><span class="mif-chevron-right"></span> the aeretocracy</a></li>
-<li><a href="#ministries"><span class="mif-chevron-right"></span> 9 federal ministries</a></li>
-<li><a href="/government.html"><span class="mif-chevron-right"></span> government structure</a></li>
-<li><a href="/citizenship.html"><span class="mif-chevron-right"></span> citizenship application</a></li>
+<script>
+const P=[["New Jasper","Shesk",106.1,"Alistair Sterling","Interstate logistics, phosphate/chemicals, & aviation MRO","Gulf Coastal Plain: gently undulating sandy uplands & limestone river valleys; pine forests, mixed hardwoods, & open rural farmland; Suwannee & Withlacoochee rivers, limestone shoals, & springs"],
+["New Madison","Madison City",47.3,"Miriam Thorne","Timber, lumber, and rural agriculture","Gulf Coastal Plain: gently rolling farmland in the north, dead-flat timberland in the south; commercial slash pine plantations, pastures, & coastal salt marshes; tannin-stained rivers (Aucilla, Econfina) & marshy Gulf coastline"],
+["Liveland","Oaks",38.0,"Jonas Vance","Poultry, dairy, and row-crop agriculture","Gulf Coastal Plain: flat to gently rolling karst (limestone) plain; agricultural pastures, pinewoods, & riverine cypress-tupelo swamps; crystal-clear turquoise springs (Ichetucknee, Troy) & winding rivers"],
+["Columbia","Columbia City",28.0,"Derek Morales","Domestic forestry & coastal seafood","Gulf Coastal Plain: mostly flat, sandy lowlands with rare steep ravines in the northwest; dense longleaf pine flatwoods, cypress swamps, & coastal marsh grass; blackwater rivers (Ochlockonee, Sopchoppy) & tidal estuaries"],
+["Sentinel","Sentinel Ridge",384.0,"Clara Lindqvist","Government/services hub & specialized tech/machinery","Gulf Coastal Plain: rolling hills (~200–300 ft) in the north, flat karst plain in the south; live oaks with Spanish moss, hickory/magnolia hardwoods, & southern pine; large shallow lakes, sinkholes, & massive freshwater springs"]];
+const M=[["Executive","executive","The Aeretocrat, Cabinet and budget",["Citizen petitions","Ceremonial protocol","National progress dashboard","Policy papers"]],
+["Treasury","treasury","Taxes, debt and public money",["Tax calculator","Tax filing and clearance","Tax appeals","Debt tracker","Solidarity bonds","Procurement tenders","Spending audits"]],
+["Work","work","Wages and unions",["Whistleblower reports","Union registry","Mediation calendar","Unemployment support","Retraining","Foreign labor visas"]],
+["Healthcare","healthcare","Free care for everyone",["Coverage eligibility","Health cards","Prescription claims","Live emergency room capacity","Non-emergency transport","Paramedic licenses"]],
+["Education","education","Schools and tuition-free universities",["Digital textbooks","Teacher certification","School scorecards","University accreditation","Research grants","Funding audits"]],
+["Domestic Affairs","domesticaffairs","Roads, vehicles and trade between provinces",["Live road conditions","Report road damage","Commercial driver licenses","Vehicle titles","Provincial trade registry","Disputes between provinces"]],
+["External Affairs","externalaffairs","Travel, treaties and embassies",["Consular services","Emergency repatriation","Diplomatic visas","Treaty archive","Report a treaty violation","Export compliance"]],
+["Environment","environment","Weather, land and wildlife",["Local weather","Public land permits","Biome funding","Wildlife hotline","Endangered species","Emissions data","Organic certification"]],
+["Propaganda","propaganda","State media, press and churches",["State TV channels","Live radio","Journalist accreditation","Religious society registry","Wealth redistribution audits"]]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
-        </ul>
-      </div>
+const bar=$('.bar'),detail=$('#detail');
+P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.style.setProperty('--p',p[2]);b.innerHTML=`<strong>${p[0]}</strong><small>~${Math.round(p[2]*1000).toLocaleString()}</small>`;b.onclick=()=>pick(i);
+b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+5)%5;pick(n);bar.children[n].focus()}};bar.append(b)});
+function pick(i){const p=P[i];[...bar.children].forEach((b,j)=>{b.setAttribute('aria-selected',i==j);b.tabIndex=i==j?0:-1});
+detail.innerHTML=[["Capital",p[1]],["District Director",p[3]],["Known for",p[4]],["Landscape",p[5]]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+detail.classList.remove('swap');detail.offsetWidth;detail.classList.add('swap')}
+pick(0);
 
+const mins=$('#mins');
+mins.innerHTML=M.map(m=>`<a class="tile" href="https://${m[1]}.sangaia.org/${['work','healthcare','executive','treasury','education','propaganda','environment','externalaffairs','domesticaffairs'].includes(m[1])?'#departments':'departments.html'}"><h2>${m[0]}</h2><span>${m[2]}</span><small hidden></small></a>`).join('');
+$('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+[...mins.children].forEach((d,i)=>{const head=(M[i][0]+' '+M[i][2]).toLowerCase().includes(q),hits=q?M[i][3].filter(t=>t.toLowerCase().includes(q)):[],found=d.querySelector('small');
+found.innerHTML=hits.map(t=>{const k=t.toLowerCase().indexOf(q);return t.slice(0,k)+'<mark>'+t.slice(k,k+q.length)+'</mark>'+t.slice(k+q.length)}).join(', ');found.hidden=!hits.length;
+d.hidden=!!q&&!head&&!hits.length;if(!d.hidden)n++});
+$('#none').hidden=n>0};
 
-
-    <div class="ol-sidebox">
-        <h3>digital citizenship</h3>
-        <p class="ol-small ol-muted">Equal opportunity civic naturalization for all who seek virtue, work, and community.</p>
-        <div class="ol-mt-10">
-            <a href="/citizenship.html" class="ol-btn ol-btn-primary ol-btn-sm" style="width:100%; text-align:center;">citizenship charter</a>
-            <a href="/application.html" class="ol-btn ol-btn-sm" style="width:100%; text-align:center; margin-top:6px;">apply for citizenship</a>
-        </div>
-    </div>
-    <div class="ol-sidebox">
-        <h3>societal press</h3>
-        <p class="ol-small ol-muted">Official societal press, executive decrees, circulars &amp; statutory regulations.</p>
-        <div class="ol-mt-10">
-            <a href="/societal_press.html" class="ol-btn ol-btn-sm" style="width:100%; text-align:center;">view public record</a>
-        </div>
-    </div>
-    
-    </aside>
-  </main>
-
-
-
+const order=$$('[data-view]').map(s=>s.dataset.view),links=$$('nav a'),ink=$('#ink');
+let now='home';
+function moveInk(){const a=links[order.indexOf(now)];ink.style.width=a.offsetWidth-28+'px';ink.style.transform=`translateX(${a.offsetLeft+14}px)`;const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2})}
+function show(id){now=id;document.body.dataset.route=id;
+$$('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view==id));
+links.forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+scrollTo(0,0);moveInk();document.title=(id=='home'?'':links[order.indexOf(id)].textContent+' | ')+'The United Provinces of Sangaia'}
+const seal=$('.seal'),mark=$('.mark'),ease='cubic-bezier(.6,0,.2,1)';
+let turn=0;
+const target=()=>{const h=location.hash.slice(1);return order.includes(h)?h:'home'};
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const above=el=>`translateY(${-el.getBoundingClientRect().bottom-8}px)`;
+async function route(){const id=target(),t=++turn;
+[seal,mark].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+if(id==now)return;
+const leaving=now=='home',arriving=id=='home';
+document.documentElement.style.setProperty('--dir',order.indexOf(id)<order.indexOf(now)?-1:1);
+if(still())return show(id);
+const out=leaving?seal:arriving?mark:null;
+if(out&&out.getBoundingClientRect().bottom>0){try{await out.animate({transform:['none',above(out)]},{duration:leaving?420:220,easing:ease,fill:'forwards'}).finished}catch{return}if(t!=turn)return}
+const swap=()=>{show(id);out&&out.getAnimations().forEach(a=>a.cancel());
+if(leaving)mark.animate({transform:['translateY(-72px)','none']},{duration:480,delay:120,easing:ease,fill:'backwards'});
+if(arriving)seal.animate({transform:[above(seal),'none']},{duration:600,delay:80,easing:ease,fill:'backwards'})};
+document.startViewTransition?document.startViewTransition(swap):swap()}
+addEventListener('hashchange',route);addEventListener('resize',moveInk);
+show(target());document.fonts.ready.then(moveInk);
+</script>
 </body>
 </html>

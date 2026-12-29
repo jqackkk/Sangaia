@@ -1,1528 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ministry of Healthcare :: Sangaia</title>
-  <link href="https://cdn.metroui.org.ua/4.5.12/icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="/css/sangaia-live.css?v=20261020_v2">
-  <style>
-/* ==========================================================================
-   SANGAIA MASTER DESIGN SYSTEM
-   Standardized layout, typography (Segoe WP), and ministerial theme engine.
-   Strictly aligned with the user-defined One Live architecture.
-   ========================================================================== */
-
-:root {
-  --primary: #0078d4;
-  --bg: #f3f3f3;
-  --card-bg: #ffffff;
-  --border: #e1dfdd;
-  --border-dark: #cccccc;
-  --text-main: #201f1e;
-  --text-muted: #605e5c;
-  --text-light: #8a8886;
-  --accent-btn: #6e8494;
-  --accent-btn-hover: #5d707e;
-  --metro-blue: #002050;
-  --font-family: 'Segoe WP', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
-  /* Windows Live / Metro Atmospheric Hero Defaults (Sky Blue -> White) */
-  --hero-bg: #d7ecfa;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-  --hero-title-color: #14405c;
-  --hero-sub-color: #3f6579;
-  --hero-brand-color: #14405c;
-  --glow-color: rgba(0, 120, 212, 0.65);
-  --glow-color-soft: rgba(0, 120, 212, 0.3);
-}
-
-/* --- Ministerial Theme Overrides --- */
-body.theme-executive {
-  --primary: #1e3a8a; /* Imperial Navy & Gold */
-  --accent-btn: #1e3a8a;
-  --accent-btn-hover: #172554;
-  --hero-bg: #dbeafe;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #93b7eb 0%, #b2cef4 18%, #cbdffa 38%, #e2edfd 65%, #f3f7fe 86%, #ffffff 100%);
-  --hero-title-color: #172554;
-  --hero-sub-color: #334155;
-  --hero-brand-color: #1e3a8a;
-  --glow-color: rgba(30, 58, 138, 0.65);
-  --glow-color-soft: rgba(30, 58, 138, 0.3);
-}
-
-body.theme-treasury {
-  --primary: #0f766e; /* Slate & Emerald */
-  --accent-btn: #0f766e;
-  --accent-btn-hover: #115e59;
-  --hero-bg: #ccfbf1;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #6ee7b7 0%, #99f6e4 18%, #bbf7ec 38%, #dcfbf5 65%, #f0fdfa 86%, #ffffff 100%);
-  --hero-title-color: #115e59;
-  --hero-sub-color: #285e61;
-  --hero-brand-color: #0f766e;
-  --glow-color: rgba(15, 118, 110, 0.65);
-  --glow-color-soft: rgba(15, 118, 110, 0.3);
-}
-
-body.theme-work {
-  --primary: #6b21a8; /* Industrial Purple */
-  --accent-btn: #6b21a8;
-  --accent-btn-hover: #581c87;
-  --hero-bg: #f3e8ff;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #d8b4fe 0%, #e5ccff 18%, #eee0ff 38%, #f6efff 65%, #faf6ff 86%, #ffffff 100%);
-  --hero-title-color: #581c87;
-  --hero-sub-color: #6b21a8;
-  --hero-brand-color: #581c87;
-  --glow-color: rgba(107, 33, 168, 0.65);
-  --glow-color-soft: rgba(107, 33, 168, 0.3);
-}
-
-body.theme-healthcare {
-  --primary: #b91c1c; /* Clinical Crimson */
-  --accent-btn: #b91c1c;
-  --accent-btn-hover: #991b1b;
-  --hero-bg: #ffe4e6;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fda4af 0%, #fecdd3 18%, #fedfe3 38%, #ffeef0 65%, #fff7f8 86%, #ffffff 100%);
-  --hero-title-color: #991b1b;
-  --hero-sub-color: #881337;
-  --hero-brand-color: #991b1b;
-  --glow-color: rgba(185, 28, 28, 0.65);
-  --glow-color-soft: rgba(185, 28, 28, 0.3);
-}
-
-body.theme-education {
-  --primary: #d97706; /* Scholarly Gold / Amber */
-  --accent-btn: #d97706;
-  --accent-btn-hover: #b45309;
-  --hero-bg: #fef08a;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fef08a 0%, #fef9c3 18%, #fefce8 38%, #fffbeb 65%, #fffdf5 86%, #ffffff 100%);
-  --hero-title-color: #713f12;
-  --hero-sub-color: #854d0e;
-  --hero-brand-color: #713f12;
-  --glow-color: rgba(217, 119, 6, 0.65);
-  --glow-color-soft: rgba(217, 119, 6, 0.3);
-}
-
-body.theme-domestic {
-  --primary: #1e293b; /* Deep Navy Blue */
-  --accent-btn: #334155;
-  --accent-btn-hover: #0f172a;
-  --hero-bg: #e2e8f0;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #94a3b8 0%, #b6c2d1 18%, #cbd5e1 38%, #e2e8f0 65%, #f1f5f9 86%, #ffffff 100%);
-  --hero-title-color: #0f172a;
-  --hero-sub-color: #334155;
-  --hero-brand-color: #1e293b;
-  --glow-color: rgba(30, 41, 59, 0.65);
-  --glow-color-soft: rgba(30, 41, 59, 0.3);
-}
-
-body.theme-external {
-  --primary: #db2777; /* Diplomatic Rose / Pink */
-  --accent-btn: #db2777;
-  --accent-btn-hover: #be185d;
-  --hero-bg: #fce7f3;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #f472b6 0%, #f9a0ce 18%, #fbcfe8 38%, #fce4f2 65%, #fdf2f8 86%, #ffffff 100%);
-  --hero-title-color: #831843;
-  --hero-sub-color: #9d174d;
-  --hero-brand-color: #9d174d;
-  --glow-color: rgba(219, 39, 119, 0.65);
-  --glow-color-soft: rgba(219, 39, 119, 0.3);
-}
-
-body.theme-environment {
-  --primary: #15803d; /* Forest Green */
-  --accent-btn: #15803d;
-  --accent-btn-hover: #166534;
-  --hero-bg: #dcfce7;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #86efac 0%, #aaf2c3 18%, #c7f7d7 38%, #e1fbe9 65%, #f2fdf6 86%, #ffffff 100%);
-  --hero-title-color: #14532d;
-  --hero-sub-color: #15803d;
-  --hero-brand-color: #14532d;
-  --glow-color: rgba(21, 128, 61, 0.65);
-  --glow-color-soft: rgba(21, 128, 61, 0.3);
-}
-
-body.theme-propaganda {
-  --primary: #ea580c; /* Vibrant Orange */
-  --accent-btn: #ea580c;
-  --accent-btn-hover: #c2410c;
-  --hero-bg: #ffedd5;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #fdba74 0%, #fecd99 18%, #fedebb 38%, #ffeedd 65%, #fff7ef 86%, #ffffff 100%);
-  --hero-title-color: #7c2d12;
-  --hero-sub-color: #c2410c;
-  --hero-brand-color: #7c2d12;
-  --glow-color: rgba(234, 88, 12, 0.65);
-  --glow-color-soft: rgba(234, 88, 12, 0.3);
-}
-
-body.theme-federal,
-body.theme-default {
-  --primary: #0078d4; /* Sovereign Windows Live Blue */
-  --accent-btn: #6e8494;
-  --accent-btn-hover: #5d707e;
-  --hero-bg: #d7ecfa;
-  --hero-gradient: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-  --hero-title-color: #14405c;
-  --hero-sub-color: #3f6579;
-  --hero-brand-color: #14405c;
-  --glow-color: rgba(0, 120, 212, 0.65);
-  --glow-color-soft: rgba(0, 120, 212, 0.3);
-}
-
-/* ==========================================================================
-   METRO UI ICON & COLOR UTILITIES
-   Aligned with Metro UI Font & Colors (v4.metroui.org.ua/colors.html)
-   ========================================================================== */
-
-[class*="mif-"] {
-  display: inline-block;
-  vertical-align: middle;
-  line-height: 1;
-}
-
-.fg-cyan { color: #1ba1e2 !important; }
-.fg-teal { color: #00aba9 !important; }
-.fg-emerald { color: #008a00 !important; }
-.fg-green { color: #60a917 !important; }
-.fg-forest { color: #15803d !important; }
-.fg-lime { color: #a4c400 !important; }
-.fg-yellow { color: #e3c800 !important; }
-.fg-amber { color: #f0a30a !important; }
-.fg-orange { color: #fa6800 !important; }
-.fg-red { color: #e51400 !important; }
-.fg-crimson { color: #b91c1c !important; }
-.fg-magenta { color: #d80073 !important; }
-.fg-pink { color: #db2777 !important; }
-.fg-purple { color: #6b21a8 !important; }
-.fg-violet { color: #aa00ff !important; }
-.fg-indigo { color: #1e293b !important; }
-.fg-blue { color: #0078d4 !important; }
-.fg-cobalt { color: #0050ef !important; }
-.fg-navy { color: #1e3a8a !important; }
-.fg-steel { color: #647687 !important; }
-.fg-mauve { color: #76608a !important; }
-.fg-taupe { color: #87794e !important; }
-.fg-brown { color: #825a2c !important; }
-.fg-gray { color: #605e5c !important; }
-.fg-dark { color: #201f1e !important; }
-.fg-white { color: #ffffff !important; }
-.fg-primary { color: var(--primary) !important; }
-
-/* Global Reset */
-html {
-  scroll-behavior: smooth;
-}
-
-[id] {
-  scroll-margin-top: 16px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font-family);
-  background-color: var(--bg);
-  color: var(--text-main);
-  font-size: 13.5px;
-  line-height: 1.4;
-  min-height: 100vh;
-  position: relative;
-  padding-bottom: 48px; /* space for docked messages */
-}
-
-a {
-  color: var(--primary);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-/* ==========================================================================
-   Top Hero Header
-   ========================================================================== */
-.hero-header {
-  position: relative;
-  z-index: 100;
-  background-color: var(--hero-bg, #d7ecfa);
-  background-image: var(--hero-gradient, linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%));
-  background-repeat: no-repeat;
-  background-position: top center;
-  color: var(--text-main);
-  padding: 16px 36px 24px 36px;
-  border-bottom: none;
-}
-
-body.theme-federal .hero-header,
-body.theme-default .hero-header {
-  background-color: #d7ecfa;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #96cdef 0%, #b3def6 18%, #cbe8f8 38%, #e2f2fc 65%, #f4fafd 86%, #ffffff 100%);
-}
-
-body.theme-executive .hero-header {
-  background-color: #dbeafe;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #93b7eb 0%, #b2cef4 18%, #cbdffa 38%, #e2edfd 65%, #f3f7fe 86%, #ffffff 100%);
-}
-
-body.theme-treasury .hero-header {
-  background-color: #ccfbf1;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #6ee7b7 0%, #99f6e4 18%, #bbf7ec 38%, #dcfbf5 65%, #f0fdfa 86%, #ffffff 100%);
-}
-
-body.theme-work .hero-header {
-  background-color: #f3e8ff;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #d8b4fe 0%, #e5ccff 18%, #eee0ff 38%, #f6efff 65%, #faf6ff 86%, #ffffff 100%);
-}
-
-body.theme-healthcare .hero-header {
-  background-color: #ffe4e6;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fda4af 0%, #fecdd3 18%, #fedfe3 38%, #ffeef0 65%, #fff7f8 86%, #ffffff 100%);
-}
-
-body.theme-education .hero-header {
-  background-color: #fef08a;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fef08a 0%, #fef9c3 18%, #fefce8 38%, #fffbeb 65%, #fffdf5 86%, #ffffff 100%);
-}
-
-body.theme-domestic .hero-header {
-  background-color: #e2e8f0;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #94a3b8 0%, #b6c2d1 18%, #cbd5e1 38%, #e2e8f0 65%, #f1f5f9 86%, #ffffff 100%);
-}
-
-body.theme-external .hero-header {
-  background-color: #fce7f3;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #f472b6 0%, #f9a0ce 18%, #fbcfe8 38%, #fce4f2 65%, #fdf2f8 86%, #ffffff 100%);
-}
-
-body.theme-environment .hero-header {
-  background-color: #dcfce7;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #86efac 0%, #aaf2c3 18%, #c7f7d7 38%, #e1fbe9 65%, #f2fdf6 86%, #ffffff 100%);
-}
-
-body.theme-propaganda .hero-header {
-  background-color: #ffedd5;
-  background-image: radial-gradient(ellipse at 42% 120%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 55%),
-                    linear-gradient(180deg, #fdba74 0%, #fecd99 18%, #fedebb 38%, #ffeedd 65%, #fff7ef 86%, #ffffff 100%);
-}
-
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  overflow: visible;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-}
-
-.brand a, .brand span {
-  color: var(--primary);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand a {
-  position: relative;
-  padding: 0;
-  color: var(--primary);
-  background: linear-gradient(
-    110deg,
-    var(--primary) 0%,
-    var(--primary) 35%,
-    #ffffff 50%,
-    var(--primary) 65%,
-    var(--primary) 100%
-  );
-  background-size: 300% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.brand a:hover {
-  text-decoration: none;
-  animation: brandShine 0.5s ease-out forwards;
-}
-
-@keyframes brandShine {
-  0% {
-    background-position: 100% 0;
-  }
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-.brand [class*="mif-"] {
-  font-size: 18px;
-  display: inline-block;
-  line-height: 1;
-}
-
-.top-right {
-  display: flex;
-  align-items: center;
-  gap: 6px !important;
-}
-
-.search-box {
-  display: inline-flex;
-  align-items: center;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: width 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-
-.search-box:focus-within {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 1px var(--primary);
-}
-
-.search-box input {
-  border: none;
-  outline: none;
-  padding: 6px 10px;
-  font-size: 12.5px;
-  width: auto;
-  min-width: 50px;
-  max-width: 380px;
-  field-sizing: content;
-  font-family: inherit;
-  color: var(--text-main);
-  background: transparent;
-  transition: width 0.12s ease;
-}
-
-.search-box button {
-  background: transparent;
-  border: none;
-  padding: 6px 10px;
-  color: #605e5c;
-  cursor: pointer;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.search-box button:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-}
-
-.top-icons {
-  display: none !important;
-}
-
-.top-icons span {
-  cursor: pointer;
-  opacity: 0.9;
-  transition: opacity 0.15s ease, color 0.15s ease;
-}
-
-.top-icons span:hover {
-  opacity: 1;
-  color: var(--primary);
-}
-
-.user-profile-btn,
-.user-profile-menu {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  padding: 5px 12px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  border-radius: 2px;
-  color: var(--hero-brand-color, #14405c);
-  transition: all 0.15s ease;
-  user-select: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-
-.user-profile-btn:hover,
-.user-profile-menu:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  text-decoration: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-.user-profile-btn .mif-user,
-.user-profile-menu .mif-user {
-  color: var(--primary) !important;
-  font-size: 14px;
-}
-
-.user-profile-menu .mif-arrow-drop-down {
-  color: var(--hero-sub-color, #4b6b82);
-  font-size: 14px;
-  transition: transform 0.2s ease, color 0.15s ease;
-}
-
-.user-profile-menu.open .mif-arrow-drop-down {
-  transform: rotate(180deg);
-  color: var(--primary);
-}
-
-.user-profile-menu img {
-  width: 28px !important;
-  height: 28px !important;
-  max-width: 28px !important;
-  max-height: 28px !important;
-  border-radius: 2px;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  object-fit: contain;
-  background: #ffffff;
-  display: block;
-}
-
-.user-profile-menu .user-dropdown {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: 100%;
-  margin-top: 6px;
-  background: #fff;
-  color: var(--text-main);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-  border-radius: 2px;
-  width: 210px;
-  z-index: 10000;
-  padding: 6px 0;
-}
-
-.user-profile-menu.open .user-dropdown,
-.user-profile-menu:focus-within .user-dropdown {
-  display: block;
-}
-
-.user-profile-menu .user-dropdown::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 0;
-  right: 0;
-  height: 10px;
-}
-
-.user-dropdown .user-dropdown-header {
-  padding: 6px 14px;
-  font-size: 11px;
-  color: var(--text-muted);
-  text-transform: lowercase;
-  font-weight: 700;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 4px;
-}
-
-.user-dropdown a {
-  display: block;
-  padding: 6px 14px;
-  color: var(--text-main);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.user-dropdown a:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-  text-decoration: none;
-}
-
-.hero-content h1 {
-  font-size: 28px;
-  font-weight: 300;
-  margin-bottom: 4px;
-  letter-spacing: -0.5px;
-  color: var(--hero-title-color, #14405c);
-}
-
-.hero-content p {
-  font-size: 13.5px;
-  color: var(--hero-sub-color, #3f6579);
-  margin-bottom: 4px;
-}
-
-.hero-breadcrumbs {
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12.5px;
-  font-style: normal;
-  color: var(--hero-sub-color, #3f6579);
-}
-
-.hero-breadcrumbs a {
-  color: var(--primary);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 500;
-  transition: text-decoration 0.15s ease;
-}
-
-.hero-breadcrumbs a:hover {
-  text-decoration: underline;
-}
-
-.hero-breadcrumbs .bc-sep {
-  opacity: 0.6;
-  font-size: 11px;
-  user-select: none;
-  color: var(--hero-sub-color, #3f6579);
-}
-
-/* ==========================================================================
-   Sub-Navigation Bar
-   ========================================================================== */
-.subnav {
-  background: #fff;
-  border-bottom: 1px solid var(--border);
-  padding: 0 36px;
-  display: flex;
-  gap: 28px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.subnav a {
-  color: var(--text-main);
-  padding: 12px 2px;
-  font-size: 13.5px;
-  text-decoration: none;
-  display: inline-block;
-  position: relative;
-  white-space: nowrap;
-}
-
-.subnav a.active {
-  font-weight: 600;
-  border-bottom: 3px solid var(--primary);
-  color: var(--primary);
-}
-
-.subnav a:hover:not(.active) {
-  color: var(--primary);
-}
-
-/* ==========================================================================
-   Main Content Grid
-   ========================================================================== */
-.main-wrapper {
-  max-width: 1200px;
-  margin: 20px auto;
-  padding: 0 20px;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 20px;
-}
-
-.left-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Standard Card */
-.card,
-.ol-card,
-section.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 20px 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-}
-
-.card h2,
-.ol-card h2,
-section.card h2 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 12px;
-  color: var(--primary);
-}
-
-.card h3,
-.ol-card h3,
-section.card h3 {
-  font-size: 14.5px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.card h4,
-.ol-card h4,
-section.card h4 {
-  font-size: 13px;
-  font-weight: 600;
-  color: #333;
-  margin: 12px 0 8px 0;
-}
-
-/* ==========================================================================
-   Sovereign Portals, Registries & Document Dockets
-   ========================================================================== */
-.sovereign-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.docket-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px;
-  background: #fbfcfd;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
-  border-radius: 2px;
-  margin-bottom: 10px;
-}
-
-.docket-entry:last-child {
-  margin-bottom: 0;
-}
-
-.docket-entry-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.docket-entry-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--primary);
-  text-decoration: none;
-}
-
-.docket-entry-title:hover {
-  text-decoration: underline;
-}
-
-.docket-entry-body {
-  font-size: 12.5px;
-  color: var(--text-main);
-  line-height: 1.45;
-}
-
-.docket-entry-meta {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.ol-proclamation-card {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--primary);
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  border-radius: 2px;
-}
-
-/* ==========================================================================
-   Universal Component Utilities (Tables, Forms, Modals, Badges, Metrics)
-   ========================================================================== */
-
-/* Badges */
-.badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 2px;
-  text-transform: lowercase;
-  letter-spacing: 0.3px;
-}
-
-.badge-primary { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-.badge-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-.badge-warning { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-.badge-danger  { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-.badge-neutral { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 2px;
-  cursor: pointer;
-  border: 1px solid transparent;
-  font-family: inherit;
-  text-decoration: none;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  filter: brightness(0.92);
-  text-decoration: none;
-}
-
-.btn-secondary {
-  background: var(--accent-btn);
-  color: #fff;
-}
-
-.btn-secondary:hover {
-  background: var(--accent-btn-hover);
-  text-decoration: none;
-}
-
-.btn-outline {
-  background: #fff;
-  border-color: var(--border-dark);
-  color: var(--text-main);
-}
-
-.btn-outline:hover {
-  background: #f7f7f7;
-  text-decoration: none;
-}
-
-.btn-sm {
-  padding: 4px 8px;
-  font-size: 11.5px;
-}
-
-/* Data Tables */
-.data-table-container {
-  width: 100%;
-  overflow-x: auto;
-  margin: 12px 0;
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-  text-align: left;
-}
-
-.data-table th {
-  background: #f8fafc;
-  border-bottom: 2px solid var(--border);
-  padding: 8px 10px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.data-table td {
-  border-bottom: 1px solid #f1f5f9;
-  padding: 8px 10px;
-  color: var(--text-main);
-}
-
-.data-table tr:hover td {
-  background: #fbfcfd;
-}
-
-/* Forms & Inputs */
-.form-group {
-  margin-bottom: 12px;
-}
-
-.form-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.form-input, .form-select, .form-textarea {
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--border-dark);
-  border-radius: 2px;
-  font-size: 13px;
-  font-family: inherit;
-  background: #fff;
-  color: var(--text-main);
-  outline: none;
-}
-
-.form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color: var(--primary);
-}
-
-/* Department Tool Cards */
-.dept-card {
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 14px;
-  margin-bottom: 14px;
-  background: #fff;
-  transition: box-shadow 0.15s ease;
-}
-
-.dept-card:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-.dept-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 8px;
-}
-
-.dept-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.dept-mandate {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  line-height: 1.45;
-}
-
-.dept-tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.dept-tool-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 2px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.dept-tool-item h4 {
-  margin: 0 0 4px 0;
-  font-size: 13px;
-  color: var(--text-main);
-}
-
-.dept-tool-item p {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-  flex: 1;
-}
-
-/* Metric / Telemetry Cards */
-.telemetry-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.metric-box {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 10px;
-  text-align: center;
-}
-
-.metric-box .metric-val {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 2px;
-}
-
-.metric-box .metric-lbl {
-  font-size: 11px;
-  text-transform: lowercase;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* Quick Nav Sidebar List */
-.sidebar-nav-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sidebar-nav-list a {
-  display: block;
-  padding: 6px 10px;
-  font-size: 12.5px;
-  color: var(--text-main);
-  border-radius: 2px;
-  text-decoration: none;
-}
-
-.sidebar-nav-list a:hover {
-  background: #f0f0f0;
-  color: var(--primary);
-}
-
-.sidebar-nav-list a.active {
-  background: #eef5fc;
-  font-weight: 600;
-  color: var(--primary);
-  border-left: 3px solid var(--primary);
-}
-
-/* Modal Dialog System */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 10000;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-overlay.active {
-  display: flex;
-}
-
-.modal-box {
-  background: #ffffff;
-  border-radius: 3px;
-  width: 100%;
-  max-width: 580px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border-dark);
-}
-
-.modal-header {
-  padding: 14px 18px;
-  background: #f8fafc;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modal-header h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-main);
-  margin: 0;
-}
-
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  color: #888;
-}
-
-.modal-close:hover {
-  color: #000;
-}
-
-.modal-body {
-  padding: 18px;
-}
-
-.modal-footer {
-  padding: 12px 18px;
-  background: #f8fafc;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.modal-result-box {
-  display: none;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 2px;
-  padding: 12px;
-  margin-top: 14px;
-  font-size: 12.5px;
-}
-
-.modal-result-box.active {
-  display: block;
-}
-
-/* Audio Player Widget (Ministry of Propaganda) */
-.radio-player-card {
-  background: #1c1917;
-  color: #fff;
-  border-radius: 2px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.radio-player-card h3 {
-  color: #fb923c;
-}
-
-.radio-stream-btn {
-  background: #ea580c;
-  color: #fff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 2px;
-  cursor: pointer;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.radio-stream-btn:hover {
-  background: #c2410c;
-}
-
-/* Compatibility Aliases for components */
-.ol-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
-.ol-modal-overlay.active { display: flex; }
-.ol-modal-dialog { background: #fff; border-radius: 3px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.25); border: 1px solid var(--border-dark); }
-.ol-modal-head { padding: 14px 18px; background: #f8fafc; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-.ol-modal-title { font-size: 16px; font-weight: 600; color: var(--text-main); }
-.ol-modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #888; }
-.ol-modal-close:hover { color: #000; }
-.ol-modal-foot { padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
-.ol-input, .ol-select, .ol-textarea { width: 100%; padding: 7px 10px; border: 1px solid var(--border-dark); border-radius: 2px; font-size: 13px; font-family: inherit; background: #fff; color: var(--text-main); outline: none; box-sizing: border-box; }
-.ol-input:focus, .ol-select:focus, .ol-textarea:focus { border-color: var(--primary); }
-.ol-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; font-size: 13px; font-weight: 500; border-radius: 2px; cursor: pointer; border: 1px solid var(--border-dark); background: #fff; color: var(--text-main); font-family: inherit; text-decoration: none; }
-.ol-btn:hover { background: #f7f7f7; text-decoration: none; }
-.ol-btn-primary { background: var(--primary); color: #fff; border-color: transparent; }
-.ol-btn-primary:hover { filter: brightness(0.92); color: #fff; }
-.ol-btn-sm { padding: 4px 8px; font-size: 11.5px; }
-.ol-badge-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 2px; text-transform: lowercase; letter-spacing: 0.3px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-.ol-badge-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-.ol-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.ol-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.ol-note { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 12px; font-size: 12.5px; color: var(--text-muted); }
-.ol-sidebox { background: var(--card-bg); border: 1px solid var(--border); border-radius: 2px; padding: 14px; margin-bottom: 14px; }
-.ol-sidebox h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-.ol-status-bubble { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; margin-bottom: 16px; font-size: 13px; border-radius: 2px; }
-.ol-status-date { font-style: normal; font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
-.ol-card-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 600; color: var(--primary); }
-.ol-title-link { font-size: 12px; font-weight: 500; }
-.ol-small { font-size: 12px; }
-.ol-muted { color: var(--text-muted); }
-.ol-mt-10 { margin-top: 10px; }
-.modal-telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
-.telemetry-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 2px; padding: 8px; text-align: center; }
-.telemetry-name { font-size: 11px; color: var(--text-muted); text-transform: lowercase; font-weight: 600; }
-.telemetry-val { font-size: 18px; font-weight: 700; color: var(--primary); margin: 2px 0; }
-.telemetry-sub { font-size: 11px; color: var(--text-light); }
-.modal-results-box { display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 2px; padding: 12px; margin: 12px 18px; font-size: 12.5px; }
-.modal-results-box.active { display: block; }
-#modal-dynamic-fields { padding: 14px 18px; }
-
-/* Responsive adjustments */
-@media (max-width: 800px) {
-  .main-wrapper {
-    grid-template-columns: 1fr;
-  }
-  .subnav {
-    overflow-x: auto;
-  }
-  .hero-header {
-    padding: 16px 20px 20px 20px;
-  }
-}
-
-/* ==========================================================================
-   Dedicated Uncluttered Sign In Page Layout (.auth-page-wrapper)
-   ========================================================================== */
-.auth-page-wrapper {
-  max-width: 440px;
-  width: 100%;
-  margin: 36px auto;
-  padding: 0 20px;
-  box-sizing: border-box;
-}
-
-.auth-card {
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border, #e1dfdd);
-  border-radius: 2px;
-  padding: 28px 30px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-}
-
-.auth-card-head h2 {
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: -0.3px;
-  color: var(--text-main, #201f1e);
-  margin-bottom: 6px;
-}
-
-.auth-card-head p {
-  font-size: 13px;
-  color: var(--text-muted, #605e5c);
-  margin-bottom: 18px;
-  line-height: 1.45;
-}
-
-.auth-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border, #e1dfdd);
-  margin-bottom: 20px;
-}
-
-.auth-tab {
-  flex: 1;
-  padding: 10px 12px;
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--text-muted, #605e5c);
-  cursor: pointer;
-  text-transform: lowercase;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.auth-tab.active {
-  color: var(--primary, #0078d4);
-  border-bottom-color: var(--primary, #0078d4);
-  font-weight: 600;
-}
-
-.auth-card-footer {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border, #e1dfdd);
-  font-size: 11.5px;
-  color: var(--text-light, #8a8886);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-/* ==========================================================================
-   Metro All-Lowercase Typography for Headings, Titles & Navigation
-   ========================================================================== */
-h1, h2, h3, h4, h5, h6,
-.brand a,
-.brand span,
-.hero-content h1,
-.hero-breadcrumbs a,
-.subnav a,
-.sidebar h3,
-.sidebar h4,
-.card h1,
-.card h2,
-.card h3,
-.card h4,
-.ol-card-title,
-.ol-card-title span,
-.sovereign-card h3,
-.docket-entry-title,
-.docket-entry-header strong,
-.sidebar-nav-list a,
-.side-nav-item,
-.side-nav-group-title,
-.side-nav-heading,
-.side-nav-group a,
-.ol-title-link,
-.dept-title,
-.dept-tool-item h4,
-.data-table th,
-.ol-table th,
-th,
-.badge,
-.ol-badge-tag,
-.btn,
-.ol-btn,
-button,
-.telemetry-name,
-.metric-lbl,
-.user-dropdown a,
-.user-dropdown-header,
-.ol-proclamation-card div:first-child {
-  text-transform: lowercase;
-}
-
-.ol-card-title .ol-badge-tag, .docket-entry-header .ol-badge-tag { display: none !important; }
-
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js?v=20261020_v5" defer></script>
-  <script src="js/sangaia-live.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ministry of Healthcare, Sangaia</title>
+<meta name="claude:search" content="The Ministry of Healthcare page for the United Provinces of Sangaia, covering free care, five hospitals, mental health, research and three departments. A single page with animated sections in deep red and white.">
+<meta name="description" content="Coverage, hospitals, mental health and research in Sangaia.">
+<link rel="icon" href="assets/seal.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&amp;family=Noto+Serif+Display:wght@300;400;500&amp;display=swap">
+<style>
+:root{--bg:#fcf9f9;--ink:#1f0f0e;--mute:#685351;--line:#e8d8d6;--soft:#f5eae9;--deep:#4a1714;--blue:#b14039;--link:#b14039;--on-deep:#fcf3f2;
+--serif:"Noto Serif Display",Georgia,serif;--sans:"Noto Sans",system-ui,sans-serif;--pad:clamp(20px,5vw,72px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#170b0a;--ink:#f5e9e8;--mute:#bda3a1;--line:#472623;--soft:#271311;--deep:#5a1d19;--link:#ee9a93}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,5.8rem);font-weight:300}
+h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+h3{font-size:1.45rem;line-height:1.2}
+p{max-width:64ch;text-wrap:pretty}
+.lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--mute);margin-top:20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:8px 14px}
+
+header{position:sticky;top:0;z-index:5;isolation:isolate;display:flex;align-items:center;gap:24px;padding:0 var(--pad);height:68px;background:var(--bg);border-bottom:1px solid var(--line);view-transition-name:header}
+.brand{display:flex;align-items:center;gap:12px;font:500 1.35rem var(--serif);color:var(--ink);text-decoration:none}
+.mark{width:36px;height:36px;border-radius:50%;background:#fff}
+.mark{transition:margin .35s ease}
+[data-route=home] .mark{visibility:hidden;margin-right:-48px}
+nav{margin-left:auto;display:flex;position:relative;height:100%;overflow-x:auto;scrollbar-width:none}
+nav a{display:flex;align-items:center;padding:0 14px;color:var(--mute);text-decoration:none;white-space:nowrap;font-size:.93rem;transition:color .2s}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+#ink{position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--blue);transition:transform .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1)}
+@media(max-width:860px){header{flex-wrap:wrap;height:auto;gap:0;padding-top:10px}.brand{font-size:1.15rem}nav{order:3;width:calc(100% + var(--pad)*2);margin:4px calc(var(--pad)*-1) 0;padding:0 calc(var(--pad) - 12px);height:44px}nav a{padding:0 12px}}
+
+main{view-transition-name:view;background:var(--bg);min-height:80vh}
+.js [data-view]:not(.on){display:none}
+.wrap{padding:clamp(48px,8vw,104px) var(--pad)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) var(--pad)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>div>p+p{margin-top:14px}
+.head{padding:clamp(48px,8vw,104px) var(--pad) clamp(32px,5vw,56px)}
+.btn{display:inline-block;padding:13px 24px;border:1px solid currentColor;border-radius:3px;text-decoration:none;font-weight:700;font-size:.93rem;color:var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.hero{background:var(--deep);color:var(--on-deep);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:40px;padding:clamp(48px,8vw,112px) var(--pad)}
+.hero p{font-size:1.2rem;margin-top:26px;max-width:46ch;opacity:.86}
+.hero .btn{color:var(--on-deep)}.hero .btn:hover{background:var(--on-deep);color:var(--deep)}
+.hero .btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.hero .btn.main:hover{background:#c6534b;color:#fff}
+.seal{width:min(100%,440px);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;background:#fff;padding:5px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.seal{width:min(62vw,300px);grid-row:1}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;border-bottom:1px solid var(--line)}
+.facts li{padding:32px var(--pad) 36px;padding-right:20px;border-left:1px solid var(--line)}
+.facts li:first-child{border:0}
+.facts b{display:block;font:300 clamp(2.2rem,4vw,3.4rem)/1.1 var(--serif)}
+.facts span{color:var(--mute);font-size:.92rem}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
+.banner{display:block;width:100%;height:clamp(200px,30vw,400px);object-fit:cover}
+
+.rows{list-style:none}
+.rows>li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.rows>li:first-child{border-top:0;padding-top:0}
+@media(max-width:560px){.rows>li{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 56px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;font:500 1.05rem var(--serif)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:36px;bottom:4px;width:1px;background:var(--line)}
+blockquote{font:300 clamp(1.5rem,2.8vw,2.3rem)/1.35 var(--serif);max-width:34ch}
+cite{display:block;margin-top:18px;font:normal .92rem var(--sans);color:var(--mute)}
+.band{background:var(--deep);color:var(--on-deep);padding:clamp(56px,8vw,104px) var(--pad)}
+.band cite{color:inherit;opacity:.7}
+
+.bar{display:flex;gap:3px;padding:0 var(--pad)}
+.bar button{flex:var(--p) 1 0;min-width:0;height:clamp(120px,22vw,240px);border:0;cursor:pointer;background:var(--soft);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:clamp(8px,1.4vw,18px);transition:background .3s,color .3s,flex-grow .5s}
+.bar button[aria-selected=true]{background:var(--deep);color:var(--on-deep)}
+.bar strong{font:400 clamp(1rem,2.2vw,1.9rem)/1.1 var(--serif);max-width:100%;overflow-wrap:anywhere}
+.bar small{opacity:.75}
+@media(max-width:900px){.bar{flex-direction:column}.bar button{flex:none;height:auto;min-height:58px;width:calc(40% + var(--p)/2410*60%)}.bar strong{font-size:1.15rem}}
+#detail{padding:32px var(--pad) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+#detail dt{color:var(--mute);font-size:.85rem}#detail dd{font:400 1.3rem/1.35 var(--serif)}
+#detail.swap{animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:.9rem;margin-top:12px;max-width:64ch}
+
+.search{display:block;width:100%;max-width:520px;margin-top:32px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 var(--pad) 80px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;padding:24px;background:var(--deep);color:var(--on-deep);text-decoration:none;border-radius:3px;transition:background .25s,color .25s}
+.tile:hover,.tile:focus-visible{background:var(--blue);color:#fff}
+.tile h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.tile span{font-size:.93rem;opacity:.85}
+.tile small{font-size:.85rem}
+mark{background:var(--blue);color:#fff}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding:40px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:16px 32px;font-size:.92rem}
+footer span{margin-right:auto;color:var(--mute)}
+
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-old(view){animation:out .25s ease both}
+::view-transition-new(view){animation:in .55s .12s cubic-bezier(.2,.7,.1,1) both}
+@keyframes out{to{opacity:0;transform:translateX(calc(var(--dir,1)*-32px))}}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--dir,1)*48px))}}
+::view-transition-old(view),::view-transition-new(view){height:auto;mix-blend-mode:normal}
+::view-transition-group(view){animation:none}
+::view-transition-group(header){z-index:2}
+::view-transition-old(header){display:none}
+::view-transition-new(header){animation:none}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+.hero .btn.main{border-color:#d4706a}
+button.tile{border:0;cursor:pointer;text-align:left;font-family:var(--sans)}
+button.tile[aria-pressed=true]{background:var(--blue);color:#fff}
+.tiles.flush{padding-bottom:40px}
+.field{display:grid;gap:6px;margin-bottom:16px;font-weight:700;font-size:.9rem}
+.field input,.field select,.field textarea{font:400 1rem var(--sans);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:12px 14px;width:100%}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px;max-width:760px;margin-top:32px}
+output{display:block;font:300 clamp(2.4rem,6vw,4.2rem)/1.1 var(--serif);margin:4px 0 10px}
+.list{padding:0 var(--pad) 80px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.job p{color:var(--mute)}
+@media(max-width:560px){.job{grid-template-columns:minmax(0,1fr);justify-items:start}}
+button.btn{background:none;cursor:pointer}button.btn:hover{background:var(--ink)}
+dialog{margin:auto;width:min(520px,calc(100% - 32px));max-height:90vh;padding:28px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(28 6 5/.65)}
+.notice{background:var(--soft);border-left:3px solid var(--blue);padding:12px 14px;margin:14px 0 20px;font-size:.92rem}
+.seal{background:none;padding:0}
+.mark{background:none}
+@media(max-width:900px){.bar button{width:calc(35% + var(--p)/62*65%)}}
+.call{font:300 clamp(2.6rem,7vw,4.6rem)/1.1 var(--serif);display:block;margin-bottom:8px}
+</style>
+<script>document.documentElement.className='js'</script>
 </head>
-<body class="theme-healthcare">
+<body data-route="home">
+<a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to content</a>
+<header><a class="brand" href="#home"><img class="mark" src="assets/seal.webp" alt="" width="36" height="36">Healthcare</a><nav aria-label="Main"><a href="#home">Home</a><a href="#coverage">Coverage</a><a href="#hospitals">Hospitals</a><a href="#mind">Mental health</a><a href="#research">Research</a><a href="#departments">Departments</a><i id="ink"></i></nav></header>
+<main id="content" tabindex="-1">
+<section data-view="home" class="on" aria-labelledby="h-home">
+<div class="hero"><div><h1 id="h-home">Ministry of Healthcare</h1>
+<p>Care is a right in Sangaia. You pay nothing when you see a doctor, visit an emergency room or fill a prescription.</p>
+<div class="btns"><a class="btn main" href="#coverage">See what's covered</a><a class="btn" href="#hospitals">Find a hospital</a></div></div>
+<img class="seal" src="assets/seal.webp" alt="Seal of the Ministry of Healthcare: a serpent on a staff inside a laurel wreath" width="477" height="477"></div>
+<ul class="facts"><li><b>$0</b><span>paid at the point of care</span></li><li><b>5</b><span>public hospitals, one per province</span></li><li><b>240</b><span>acute beds across them</span></li><li><b>4,200</b><span>essential medicines covered</span></li></ul>
+<div class="split"><h2>Emergencies</h2><div><span class="call">9-1-1</span><p>Call for chest pain, heavy bleeding, trouble breathing, serious injury or any threat to life. Ambulance and air transport cost nothing.</p></div></div></section>
+<section data-view="coverage" aria-labelledby="h-coverage"><div class="head"><h1 id="h-coverage">Coverage</h1><p class="lede">Every citizen and authorized resident is covered. Nobody is turned away or driven into debt by illness.</p></div><div class="split"><h2>Medical care</h2><ul class="rows"><li><h3>Primary care</h3><p>Yearly physicals, long-term conditions, children's health and vaccinations.</p></li><li><h3>Emergency</h3><p>Emergency rooms at all hours, surgery, intensive care, burns and air ambulance.</p></li><li><h3>Specialist surgery</h3><p>Heart, bone, brain and cancer surgery, at regional hubs.</p></li><li><h3>Mothers and infants</h3><p>Prenatal and postnatal care, birthing suites and newborn intensive care.</p></li><li><h3>Scans and tests</h3><p>MRI, CT, ultrasound, X-ray and blood work.</p></li></ul></div><div class="split"><h2>Prescriptions</h2><ul class="rows"><li><h3>Essentials</h3><p>Insulin, heart medicines and statins.</p></li><li><h3>Infections</h3><p>Antibiotics and antivirals.</p></li><li><h3>Breathing</h3><p>Inhalers and children's nebulizer solutions.</p></li><li><h3>Cancer and autoimmune</h3><p>Chemotherapy, immunotherapies and biologics.</p></li></ul></div><div class="split"><h2>Teeth, eyes and ears</h2><ul class="rows"><li><h3>Dental</h3><p>Exams, cleaning, fillings and root canals.</p></li><li><h3>Vision</h3><p>Eye exams, retinal imaging and standard glasses.</p></li><li><h3>Hearing</h3><p>Screenings, consultations and hearing aids.</p></li></ul></div><div class="split"><h2>Your rights as a patient</h2><ul class="rows"><li><h3>Consent</h3><p>Full disclosure of treatment, second opinions and respectful care.</p></li><li><h3>Billing</h3><p>No surprise fees, debt collection or medical liens.</p></li><li><h3>Privacy</h3><p>Encrypted records that you control.</p></li><li><h3>Language</h3><p>Free medical interpreters at any hour, in person or by video.</p></li></ul></div><div class="split"><h2>Common questions</h2><ul class="rows"><li><h3>How do I register?</h3><p>Coverage is automatic. Register at any public clinic or hospital.</p></li><li><h3>How do I see a specialist?</h3><p>Your primary care doctor refers you, within 48 hours.</p></li><li><h3>Can my records move?</h3><p>Yes. All five provinces share one electronic health record.</p></li><li><h3>Who handles complaints?</h3><p>An independent ombudsman council reviews grievances and clinical appeals.</p></li></ul></div></section>
+<section data-view="hospitals" aria-labelledby="h-hospitals"><div class="head"><h1 id="h-hospitals">Hospitals</h1><p class="lede">Five public hospitals, open at all hours. Each is sized here by acute beds; choose one for details.</p></div><div class="bar" role="tablist" aria-label="Hospitals"></div><dl id="detail" role="tabpanel" aria-live="polite"></dl><div class="split"><h2>Getting there</h2><div><p>State-funded shuttles and rural patient vans run to specialist visits and dialysis, and help people with limited mobility.</p><div class="btns"><button type="button" class="btn" data-form="ride">Book non-emergency transport</button></div></div></div><div class="split"><h2>Emergencies</h2><div><span class="call">9-1-1</span><p>Call for chest pain, heavy bleeding, trouble breathing, serious injury or any threat to life. Ambulance and air transport cost nothing.</p></div></div></section>
+<section data-view="mind" aria-labelledby="h-mind"><div class="head"><h1 id="h-mind">Mental health</h1><p class="lede">No referral needed, and your care is private.</p></div><div class="split"><h2>Support</h2><ul class="rows"><li><h3>Therapy</h3><p>Individual and family therapy, including cognitive behavioral therapy, and psychiatric consultations.</p></li><li><h3>Crisis teams</h3><p>Medical crisis specialists at any hour, without police involvement or punishment.</p></li><li><h3>Recovery</h3><p>Provincial retreat centers for addiction rehabilitation, peer mentorship and wellness.</p></li></ul></div><div class="split"><h2>If it is urgent</h2><div><span class="call">9-1-1</span><p>Call if you or someone near you is in immediate danger.</p></div></div></section>
+<section data-view="research" aria-labelledby="h-research"><div class="head"><h1 id="h-research">Research</h1><p class="lede">Publicly funded discoveries belong to everyone. They go into the public domain, with no patent lockouts.</p></div><div class="split"><h2>Clinical trials</h2><ul class="rows"><li><h3>Solid tumors</h3><p>Trial SG-2026-ONC-04, phase II, enrolling. Personalized vaccines for advanced colorectal and lung cancers, at Columbia Regional Medical Center.</p></li><li><h3>Spinal injury</h3><p>Trial SG-2026-NEU-11, phase I/II, under observation. Nerve regeneration scaffolds with electrical stimulation, at Sentinel Memorial Hospital.</p></li></ul></div><div class="split"><h2>Trial ethics</h2><div><p>Every trial follows the Declaration of Helsinki, requires informed consent, reports safety openly and monitors patients for life.</p></div></div><div class="split"><h2>Disease Control and Research</h2><div><p>The DDCR watches for outbreaks and keeps the national library of health topics and research.</p><div class="btns"><a class="btn" href="https://sangaia.org/mH/ddcr/index.html">Open the DDCR</a></div></div></div></section>
+<section data-view="departments" aria-labelledby="h-departments"><div class="head"><h1 id="h-departments">Departments</h1><p class="lede">Choose a department to see its services.</p></div><div class="tiles flush" id="tiles"></div><div id="dept" aria-live="polite"></div><div class="split"><h2>Office hours</h2><div><p>Monday to Friday, 8:00 to 17:00, on the state calendar. Hospitals and emergency dispatch never close.</p></div></div></section>
+</main>
+<footer><span>Ministry of Healthcare, the United Provinces of Sangaia</span><a href="https://sangaia.org/">Back to sangaia.org</a></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p class="notice">This is a preview. Online booking isn't connected yet, so nothing you type here is sent or saved. In an emergency, call 9-1-1.</p><div id="fields"></div>
+<div class="btns"><button type="button" class="btn" id="close">Close</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still0=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const H=[["New Jasper","Watson Healthcare","1st Street, Shesk",48,"Emergency medicine, heart care, pediatric intensive care, orthopedics, burns"],
+["New Madison","New Madison Hospital","2nd Street, Madison City",36,"Stroke and heart response, maternal health, children's emergencies, dialysis, lungs"],
+["Liveland","Suwannee Emergency Hospital","3rd Street, Oaks",40,"Coastal disaster wing, helipad, surgery, maritime trauma"],
+["Sentinel","Sentinel Memorial Hospital","4th Street, Sentinel Ridge",54,"Neurology, orthopedics, burns, hypothermia, CT and MRI"],
+["Columbia","Columbia Regional Medical Center","5th Street, Columbia City",62,"Cancer care, newborn intensive care, toxicology, genetic medicine, isolation wing"]];
+const bar=$('.bar'),detail=$('#detail');
+H.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.style.setProperty('--p',h[3]);b.innerHTML=`<strong>${h[0]}</strong><small>${h[3]} beds</small>`;b.onclick=()=>pick(i);
+b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+5)%5;pick(n);bar.children[n].focus()}};bar.append(b)});
+function pick(i){const h=H[i];[...bar.children].forEach((b,j)=>{b.setAttribute('aria-selected',i==j);b.tabIndex=i==j?0:-1});
+detail.innerHTML=[["Hospital",h[1]],["Address",h[2]],["Acute beds",h[3]],["Specialties",h[4]]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+detail.classList.remove('swap');detail.offsetWidth;detail.classList.add('swap')}
+pick(0);
 
-  <!-- Top Hero Header -->
-  <header class="hero-header">
-    <div class="top-bar">
-      <div class="brand">
-        <a href="index.html"><span class="mif-plus"></span> ministry of healthcare</a>
-      </div>
-      <div class="top-right">
-        <form class="search-box" action="https://sangaia.org/services.html" method="get">
-          <input type="text" name="q" placeholder="search anything" />
-          <button type="submit" aria-label="Search"><span class="mif-search"></span></button>
-        </form>
-        
-        <a href="https://sangaia.org/id/" class="user-profile-btn unauthenticated" id="userProfileMenu" title="sign in to sangaia id">
-          <span class="mif-user"></span>
-          <span>sign in</span>
-        </a>
-      </div>
-    </div>
-    <div class="hero-content">
-      <h1>ministry of healthcare</h1>
-      <p>Universal state-sponsored health coverage, hospital emergency room triage & public disease control</p>
-      <div class="hero-breadcrumbs"><a href="https://sangaia.org/index.html">← federal portal</a></div>
-    </div>
-  </header>
+const D=[["Universal Coverage","Health cards, doctors and prescriptions",[["Health card","Your proof of coverage at hospital intake.","coverage"],["Find a doctor","Family doctors, children's clinics and dentists who take walk-ins."],["Prescription list","The medicines you can get at no cost.","coverage"]]],
+["Hospitals and Dispatch","Hospital networks, ambulances and licensing",[["Hospitals","Locations, beds and specialties.","hospitals"],["Patient transport","Shuttles and vans for non-emergency visits.","hospitals"],["License checks","Verify paramedics, surgeons and nurses."]]],
+["Disease Control","Outbreaks, health topics and research",[["Research and trials","Current trials and how they are run.","research"],["Outbreaks and health topics","Kept in the DDCR library.","research"]]]];
+$('#tiles').innerHTML=D.map((d,i)=>`<button type="button" class="tile" data-dept="${i}"><h2>${d[0]}</h2><span>${d[1]}</span></button>`).join('');
+const names={coverage:'coverage',hospitals:'hospitals',research:'research'};
+function dept(i,animate){$$('[data-dept]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dept==i));const el=$('#dept');
+el.innerHTML=`<div class="split"><h2>${D[i][0]}</h2><ul class="rows">${D[i][2].map(x=>`<li><h3>${x[0]}</h3><div><p>${x[1]}</p>${x[2]?`<a href="#${x[2]}">Go to ${names[x[2]]}</a>`:''}</div></li>`).join('')}</ul></div>`;
+if(animate&&!still0())el.firstChild.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],400)}
+dept(0);
 
-  <!-- Navigation Bar -->
-  <nav class="subnav">
-    <a href="index.html" class="active">healthcare home</a>
-    <a href="departments.html">departments</a>
-    <a href="index.html">medical services</a>
-    <a href="index.html">5-province hospitals</a>
-    <a href="index.html">medical research</a>
-    <a href="index.html">patient support</a>
-    <a href="index.html">ddcr disease control</a>
-  </nav>
+document.addEventListener('click',e=>{const t=e.target.closest('[data-form],[data-dept]');if(!t)return;
+if(t.dataset.dept)return dept(+t.dataset.dept,true);
+const src=$('.brand')?.textContent?.trim()||document.title;
+const subj=`[${src}] Book patient transport`;
+const body=`Hello,\n\nI am submitting a request for "Book patient transport" from ${src}:\n\nPatient name: [Enter here]\nPick-up address: [Enter here]\nDestination: [${H.map(h=>h[1]).join(' / ')}]\n\nThank you,\n[Your Name]\n[Your Email]`;
+location.href=`mailto:jack@sangaia.org?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`});
+$('#close').onclick=()=>$('#dlg').close();
+addEventListener('hashchange',()=>$('#dlg').open&&$('#dlg').close());
 
-  <!-- Content Grid -->
-  <main class="main-wrapper">
-    <!-- Left Column: Primary Content -->
-    <div class="left-col">
-
-
-    <!-- Universal Coverage Screening -->
-    <div class="card" id="overview"><a id="coverage"></a>
-        <div class="ol-card-title">
-            <span>Universal Healthcare Coverage &amp; Digital Insurance Verification</span>
-        </div>
-        <p class="ol-small">Every registered Sangaia ID holder is automatically enrolled into Tier 1 Universal Comprehensive Care, covering hospitalization, dental surgery, psychological therapy, and prescription drugs.</p>
-        <div class="ol-grid-3" style="margin-top:10px;">
-            <div class="ol-metric-box">
-                <div class="ol-metric-val">100%</div>
-                <div class="ol-metric-lbl">universal state coverage</div>
-            </div>
-            <div class="ol-metric-box">
-                <div class="ol-metric-val">100%</div>
-                <div class="ol-metric-lbl">Subsidized Generic Rx</div>
-            </div>
-            <div class="ol-metric-box">
-                <div class="ol-metric-val">5 Provinces</div>
-                <div class="ol-metric-lbl">Unified Digital Charting</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Live Hospital ER Capacity Metrics Across the 5 Provinces -->
-    <div class="ol-card" id="hospitals">
-        <div class="ol-card-title">
-            <span>Live Hospital Emergency Room Capacity Across the 5 Provinces</span>
-        </div>
-        <p class="ol-small ol-muted">Real-time telemetry of regional trauma centers across all 5 Sovereign Provinces.</p>
-        <table class="ol-table">
-            <thead>
-                <tr>
-                    <th>Provincial Medical Center</th>
-                    <th>Territory</th>
-                    <th>ICU Beds Free</th>
-                    <th>Avg Triage Wait</th>
-                    <th>Trauma Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>Shesk Sovereign University Hospital</td><td>New Jasper</td><td>24 / 80 Free</td><td>12 min</td><td><span class="ol-badge-tag ol-badge-success">Operational</span></td></tr>
-                <tr><td>Madison Valley Regional Trauma Center</td><td>New Madison</td><td>18 / 60 Free</td><td>15 min</td><td><span class="ol-badge-tag ol-badge-success">Operational</span></td></tr>
-                <tr><td>Oaks Coastal Marine Hospital</td><td>Liveland</td><td>32 / 70 Free</td><td>8 min</td><td><span class="ol-badge-tag ol-badge-success">Operational</span></td></tr>
-                <tr><td>Sentinel Ridge Highland Clinic</td><td>Sentinel</td><td>14 / 40 Free</td><td>10 min</td><td><span class="ol-badge-tag ol-badge-success">Operational</span></td></tr>
-                <tr><td>Columbia City Metropolitan Health Hub</td><td>Columbia</td><td>28 / 65 Free</td><td>14 min</td><td><span class="ol-badge-tag ol-badge-success">Operational</span></td></tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Disease Control & CDC Research -->
-    <div class="ol-card" id="cdc">
-        <div class="ol-card-title">
-            <span>National Disease Control Telemetry &amp; Public Hygiene</span>
-        </div>
-        <div class="ol-grid-2" style="margin-top:10px;">
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:3px; padding:12px;">
-                <strong>Water Quality &amp; Pathogen Screening:</strong>
-                <div class="ol-small" style="margin-top:4px;">Municipal water testing conducted daily across all 5 provincial aquifers: 100% compliant with zero toxic chemical runoff.</div>
-            </div>
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:3px; padding:12px;">
-                <strong>Respiratory &amp; Viral Surveillance:</strong>
-                <div class="ol-small" style="margin-top:4px;">Automated clinical monitoring shows seasonal influenza transmission at baseline levels. Emergency vaccination supply at 140% statutory threshold.</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Paramedic & Emergency Ambulance Network -->
-    <div class="ol-card" id="ambulance">
-        <div class="ol-card-title">
-            <span>Paramedic Network &amp; Non-Emergency Medical Transport</span>
-            <button type="button" class="ol-btn ol-btn-sm" onclick="openAmbulanceModal()">Book Medical Transport</button>
-        </div>
-        <p class="ol-small">In life-threatening emergencies, dial <strong>9-1-1</strong>. For scheduled clinical transfers, dialysis transit, and mobility assistance, citizens may book state-funded transports.</p>
-    </div>
-    
-    </div>
-
-    <!-- Right Column: Official Sidebar Widgets -->
-    <aside class="sidebar">
-
-      <div class="card">
-        <h3>Ministry of Healthcare</h3>
-        <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 8px;">Universal Health Authority</p>
-        <ul class="sidebar-nav-list">
-          <li><a href="#overview" class="active"><span class="mif-chevron-right"></span> Overview & Universal Care</a></li>
-<li><a href="#coverage"><span class="mif-chevron-right"></span> Universal Coverage Screening</a></li>
-<li><a href="#hospitals"><span class="mif-chevron-right"></span> Hospital ER Capacity</a></li>
-<li><a href="#cdc"><span class="mif-chevron-right"></span> Disease Control Telemetry</a></li>
-<li><a href="#ambulance"><span class="mif-chevron-right"></span> Ambulance Dispatch</a></li>
-<li><a href="/healthcare_departments.html"><span class="mif-chevron-right"></span> Departments Portal →</a></li>
-
-        </ul>
-      </div>
-
-
-
-    <div class="ol-sidebox">
-        <h3>Healthcare Services</h3>
-        <p class="ol-small ol-muted">Check prescription benefit claims, digital card enrollment, hospital licensing, and non-emergency transports.</p>
-        <div class="ol-mt-10">
-            <a href="/healthcare_departments.html" class="ol-btn ol-btn-primary ol-btn-sm" style="width:100%; text-align:center;">Launch Healthcare Departments</a>
-        </div>
-    </div>
-    
-    </aside>
-  </main>
-
-
-    <!-- Ambulance Booking Modal -->
-    <div class="ol-modal-overlay" id="ambModal">
-        <div class="ol-modal-dialog">
-            <div class="ol-modal-head">
-                <span class="ol-modal-title">Book Non-Emergency Medical Transport</span>
-                <button type="button" class="ol-modal-close" onclick="closeModal('ambModal')">&times;</button>
-            </div>
-            <div class="form-group">
-                <label class="form-label">Patient Legal Name</label>
-                <input type="text" class="ol-input" id="amb-name" placeholder="Patient Name">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Sangaia ID Number</label>
-                <input type="text" class="ol-input" id="amb-id" placeholder="SG-XXXX-XXXX">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Pick-up Province &amp; Address</label>
-                <input type="text" class="ol-input" id="amb-addr" placeholder="Address">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Destination Medical Center</label>
-                <select class="ol-select" id="amb-dest">
-                    <option>Shesk Sovereign University Hospital</option>
-                    <option>Madison Valley Trauma Center</option>
-                    <option>Oaks Coastal Marine Hospital</option>
-                    <option>Sentinel Ridge Highland Clinic</option>
-                    <option>Columbia City Health Hub</option>
-                </select>
-            </div>
-            <div class="modal-results-box" id="ambResults"></div>
-            <div class="ol-modal-foot">
-                <button type="button" class="ol-btn" onclick="closeModal('ambModal')">Cancel</button>
-                <button type="button" class="ol-btn ol-btn-primary" onclick="submitAmb()">Confirm Dispatch</button>
-            </div>
-        </div>
-    </div>
-    
-
-    <script>
-    function openAmbulanceModal() { document.getElementById('ambModal').classList.add('active'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-    function submitAmb() {
-        const res = document.getElementById('ambResults');
-        const token = 'MED-DISP-' + Math.floor(100000 + Math.random() * 900000);
-        res.innerHTML = `<strong>Transport Dispatch Confirmed:</strong> Confirmation Code: <span style="font-family:monospace;">${token}</span>. Fully subsidized under Universal Healthcare.`;
-        res.classList.add('active');
-    }
-    </script>
-    
+const order=$$('[data-view]').map(s=>s.dataset.view),links=$$('nav a'),ink=$('#ink');
+let now='home';
+function moveInk(){const a=links[order.indexOf(now)];ink.style.width=a.offsetWidth-28+'px';ink.style.transform=`translateX(${a.offsetLeft+14}px)`;const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2})}
+function show(id){now=id;document.body.dataset.route=id;
+$$('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view==id));
+links.forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+scrollTo(0,0);moveInk();document.title=(id=='home'?'':links[order.indexOf(id)].textContent+' | ')+'Ministry of Healthcare, Sangaia'}
+const seal=$('.seal'),mark=$('.mark'),ease='cubic-bezier(.6,0,.2,1)';
+let turn=0;
+const target=()=>{const h=location.hash.slice(1);return order.includes(h)?h:'home'};
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const above=el=>`translateY(${-el.getBoundingClientRect().bottom-8}px)`;
+async function route(){const id=target(),t=++turn;
+[seal,mark].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+if(id==now)return;
+const leaving=now=='home',arriving=id=='home';
+document.documentElement.style.setProperty('--dir',order.indexOf(id)<order.indexOf(now)?-1:1);
+if(still())return show(id);
+const out=leaving?seal:arriving?mark:null;
+if(out&&out.getBoundingClientRect().bottom>0){try{await out.animate({transform:['none',above(out)]},{duration:leaving?420:220,easing:ease,fill:'forwards'}).finished}catch{return}if(t!=turn)return}
+const swap=()=>{show(id);out&&out.getAnimations().forEach(a=>a.cancel());
+if(leaving)mark.animate({transform:['translateY(-72px)','none']},{duration:480,delay:120,easing:ease,fill:'backwards'});
+if(arriving)seal.animate({transform:[above(seal),'none']},{duration:600,delay:80,easing:ease,fill:'backwards'})};
+document.startViewTransition?document.startViewTransition(swap):swap()}
+addEventListener('hashchange',route);addEventListener('resize',moveInk);
+show(target());document.fonts.ready.then(moveInk);
+</script>
 </body>
 </html>
