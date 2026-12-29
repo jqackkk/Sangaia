@@ -180,14 +180,14 @@ footer span{margin-right:auto;color:var(--mute)}
 </section>
 
 <section data-view="provinces" aria-labelledby="h-prov">
-  <div class="head"><h1 id="h-prov">Five provinces</h1><p class="lede">Each is sized here by population. Choose one to see its capital, director and work.</p></div>
+  <div class="head"><h1 id="h-prov">Five provinces</h1><p class="lede">Choose a province to see its capital, director and work.</p></div>
   <div class="bar" role="tablist" aria-label="Provinces"></div>
   <dl id="detail" role="tabpanel" aria-live="polite"></dl>
   <div class="split"><div><h2>What a province runs</h2></div><div>
     <p>Each province elects a District Director every six years. It runs its own motor vehicle department and courts, sets provincial taxes, builds infrastructure and may keep one defensive military branch per district.</p>
     <p>If a provincial law violates constitutional rights, the Aeretocrat can suspend it with a Writ of Hindered Lawmaking.</p>
   </div></div>
-  <div class="split"><h2>Survey map</h2><figure><a href="assets/map.webp" target="_blank" rel="noopener"><img src="assets/map.webp" loading="lazy" width="1600" height="1236" alt="Hand-drawn map showing New Madison, New Live Oak, Hornet's Point, the Backroads and Crossroad Plains"></a><figcaption>Select the map to see it full size.</figcaption></figure></div>
+  <div class="split"><h2>Survey map</h2><figure><a href="assets/map.png" target="_blank" rel="noopener"><img src="assets/map.png" loading="lazy" width="1280" height="690" alt="Satellite map showing Columbia, Sentinel, New Madison, New Jasper, and Suwannee"></a><figcaption>Select the map to see it full size.</figcaption></figure></div>
 </section>
 
 <section data-view="services" aria-labelledby="h-serv">
@@ -243,7 +243,7 @@ const M=[["Executive","executive","The Aeretocrat, Cabinet and budget",["Citizen
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 const bar=$('.bar'),detail=$('#detail');
-P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.style.setProperty('--p',p[2]);b.innerHTML=`<strong>${p[0]}</strong><small>~${Math.round(p[2]*1000).toLocaleString()}</small>`;b.onclick=()=>pick(i);
+P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.style.setProperty('--p',p[0].length+4);b.innerHTML=`<strong>${p[0]}</strong><small>~${Math.round(p[2]*1000).toLocaleString()}</small>`;b.onclick=()=>pick(i);
 b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+5)%5;pick(n);bar.children[n].focus()}};bar.append(b)});
 function pick(i){const p=P[i];[...bar.children].forEach((b,j)=>{b.setAttribute('aria-selected',i==j);b.tabIndex=i==j?0:-1});
 detail.innerHTML=[["Capital",p[1]],["District Director",p[3]],["Known for",p[4]],["Landscape",p[5]]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
@@ -251,7 +251,7 @@ detail.classList.remove('swap');detail.offsetWidth;detail.classList.add('swap')}
 pick(0);
 
 const mins=$('#mins');
-mins.innerHTML=M.map(m=>`<a class="tile" href="https://${m[1]}.sangaia.org/${['work','healthcare','executive','treasury','education','propaganda','environment','externalaffairs','domesticaffairs'].includes(m[1])?'#departments':'departments.html'}"><h2>${m[0]}</h2><span>${m[2]}</span><small hidden></small></a>`).join('');
+mins.innerHTML=M.map(m=>`<a class="tile" href="https://${m[1]}.sangaia.org/#home"><h2>${m[0]}</h2><span>${m[2]}</span><small hidden></small></a>`).join('');
 $('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;
 [...mins.children].forEach((d,i)=>{const head=(M[i][0]+' '+M[i][2]).toLowerCase().includes(q),hits=q?M[i][3].filter(t=>t.toLowerCase().includes(q)):[],found=d.querySelector('small');
 found.innerHTML=hits.map(t=>{const k=t.toLowerCase().indexOf(q);return t.slice(0,k)+'<mark>'+t.slice(k,k+q.length)+'</mark>'+t.slice(k+q.length)}).join(', ');found.hidden=!hits.length;
