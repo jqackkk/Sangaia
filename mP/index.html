@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ministry of Propaganda, Sangaia</title>
-<meta name="claude:search" content="The Ministry of Propaganda page for the United Provinces of Sangaia, with broadcasting, press standards, recognized churches and departments. A single page with animated sections in burnt orange and white.">
+<title>Ministry of Communications, Sangaia</title>
+<meta name="claude:search" content="The Ministry of Communications page for the United Provinces of Sangaia, with broadcasting, press standards, recognized churches and departments. A single page with animated sections in burnt orange and white.">
 <meta name="description" content="State broadcasting, press accreditation and recognized churches in Sangaia.">
 <link rel="icon" href="assets/seal.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,9 +142,9 @@ dialog::backdrop{background:rgb(16 6 28/.65)}
 </head>
 <body data-route="home">
 <a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to content</a>
-<header><a class="brand" href="#home"><img class="mark" src="assets/seal.webp" alt="" width="36" height="36">Propaganda</a><nav aria-label="Main"><a href="#home">Home</a><a href="#broadcast">On air</a><a href="#press">Press</a><a href="#religion">Churches</a><a href="#departments">Departments</a><i id="ink"></i></nav></header>
+<header><a class="brand" href="#home"><img class="mark" src="assets/seal.webp" alt="" width="36" height="36">Communications</a><nav aria-label="Main"><a href="#home">Home</a><a href="#broadcast">On air</a><a href="#press">Press</a><a href="#religion">Churches</a><a href="#departments">Departments</a><i id="ink"></i></nav></header>
 <main id="content" tabindex="-1">
-<section data-view="home" class="on" aria-labelledby="h-home"><div class="hero"><div><h1 id="h-home">Ministry of Propaganda</h1><p>Public broadcasting, press standards and the register of recognized churches.</p>
+<section data-view="home" class="on" aria-labelledby="h-home"><div class="hero"><div><h1 id="h-home">Ministry of Communications</h1><p>Telecommunications, public broadcasting, press standards and the register of recognized churches.</p>
 <div class="btns"><a class="btn main" href="#broadcast">See what's on air</a><a class="btn" href="#press">Press standards</a></div></div>
 <img class="seal" src="assets/seal.webp" alt="Seal of Sangaia" width="720" height="720"></div><ul class="facts"><li><b>4</b><span>national TV channels</span></li><li><b>94.5</b><span>FM, National Radio 1</span></li><li><b>85%</b><span>minimum share of tithes to charity</span></li><li><b>5</b><span>provinces in broadcast range</span></li></ul><div class="split"><h2>What the ministry does</h2><div><p>It runs state television and radio, accredits journalists and keeps the register of religious societies.</p></div></div></section>
 <section data-view="broadcast" aria-labelledby="h-broadcast"><div class="head"><h1 id="h-broadcast">Television and radio</h1><p class="lede">Every channel reaches all five provinces in 1080p.</p></div><div class="split"><h2>Television</h2><ul class="rows"><li><h3>Channel 1: State Television</h3><p>Official state addresses, documentaries and world news.</p></li><li><h3>Channel 2: The Civic Academy</h3><p>University lectures, science and technology courses, and language lessons.</p></li><li><h3>Channel 3: Culture and Arts</h3><p>Regional theater, folklore, symphony and poetry.</p></li><li><h3>Channel 4: Agriculture and Biome</h3><p>Farming techniques, weather in °Пт and wildlife reports.</p></li></ul></div><div class="split"><h2>National Radio 1</h2><div><p>On 94.5 FM: civic addresses, classical orchestra performances, agricultural reports and evening philosophical debates.</p></div></div></section>
@@ -152,7 +152,7 @@ dialog::backdrop{background:rgb(16 6 28/.65)}
 <section data-view="religion" aria-labelledby="h-religion"><div class="head"><h1 id="h-religion">Recognized churches</h1><p class="lede">Freedom of religion is inviolable. A recognized church must give at least 85% of voluntary tithes to charity, soup kitchens and community shelter.</p><div class="btns"><button type="button" class="btn" data-form="charter">Register a congregation</button></div></div><div class="split"><h2>The register</h2><ul class="rows"><li><h3>Chapel of St. Julian the Hospitaller</h3><p>Christian ecumenical, Shesk. Returns 91.4% of tithes.</p></li><li><h3>Azure Coastal Interfaith Fellowship</h3><p>Interfaith contemplative, Oaks. Returns 88.5% of tithes.</p></li><li><h3>Highland Buddhist Peace Sanctuary</h3><p>Buddhist monastic, Sentinel Ridge. Returns 94.0% of tithes.</p></li><li><h3>Madison Reform Synagogue</h3><p>Jewish traditional, Madison City. Returns 89.2% of tithes.</p></li></ul></div></section>
 <section data-view="departments" aria-labelledby="h-departments"><div class="head"><h1 id="h-departments">Departments</h1><p class="lede">Choose a department to see its services.</p></div><div class="tiles flush" id="tiles"></div><div id="dept" aria-live="polite"></div><div class="split"><h2>Office hours</h2><div><p>Monday to Friday, 8:00 to 17:00, on the state calendar. The offices are in the Administrative District in the capital.</p></div></div></section>
 </main>
-<footer><span>Ministry of Propaganda, the United Provinces of Sangaia</span><a href="https://sangaia.org/">Back to sangaia.org</a></footer>
+<footer><span>Ministry of Communications, the United Provinces of Sangaia</span><a href="https://sangaia.org/">Back to sangaia.org</a></footer>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p class="notice">This is a preview. Online filing isn't connected yet, so nothing you type here is sent or saved.</p><div id="fields"></div>
 <div class="btns"><button type="button" class="btn" id="close">Close</button></div></dialog>
 <script>
@@ -181,7 +181,7 @@ function moveInk(){const a=links[order.indexOf(now)];ink.style.width=a.offsetWid
 function show(id){now=id;document.body.dataset.route=id;
 $$('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view==id));
 links.forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-scrollTo(0,0);moveInk();document.title=(id=='home'?'':links[order.indexOf(id)].textContent+' | ')+'Ministry of Propaganda, Sangaia'}
+scrollTo(0,0);moveInk();document.title=(id=='home'?'':links[order.indexOf(id)].textContent+' | ')+'Ministry of Communications, Sangaia'}
 const seal=$('.seal'),mark=$('.mark'),ease='cubic-bezier(.6,0,.2,1)';
 let turn=0;
 const target=()=>{const h=location.hash.slice(1);return order.includes(h)?h:'home'};

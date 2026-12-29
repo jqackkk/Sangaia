@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ministry of Defense, Sangaia</title>
+<meta name="claude:search" content="The Ministry of Defense page for the United Provinces of Sangaia, with the Army, Navy, Coast, Air, Weaponry, Provincial Guard and departments. A single page with animated sections in periwinkle indigo and white.">
+<meta name="description" content="National defense, armed forces branches, Provincial Guard coordination and defense departments in Sangaia.">
+<link rel="icon" href="assets/seal.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&amp;family=Noto+Serif+Display:wght@300;400;500&amp;display=swap">
+<style>
+:root{--bg:#fafaff;--ink:#14132e;--mute:#55537a;--line:#e1e0f5;--soft:#efeffc;--deep:#1b1a4b;--blue:#7371fc;--link:#5856d6;--on-deep:#f4f4ff;
+--serif:"Noto Serif Display",Georgia,serif;--sans:"Noto Sans",system-ui,sans-serif;--pad:clamp(20px,5vw,72px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0c1d;--ink:#ededff;--mute:#a6a4d4;--line:#2d2b57;--soft:#181736;--deep:#252366;--link:#9d9bff}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,5.8rem);font-weight:300}
+h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+h3{font-size:1.45rem;line-height:1.2}
+p{max-width:64ch;text-wrap:pretty}
+.lede{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--mute);margin-top:20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:8px 14px}
+
+header{position:sticky;top:0;z-index:5;isolation:isolate;display:flex;align-items:center;gap:24px;padding:0 var(--pad);height:68px;background:var(--bg);border-bottom:1px solid var(--line);view-transition-name:header}
+.brand{display:flex;align-items:center;gap:12px;font:500 1.35rem var(--serif);color:var(--ink);text-decoration:none}
+.mark{width:36px;height:36px;border-radius:50%;background:#fff}
+.mark{transition:margin .35s ease}
+[data-route=home] .mark{visibility:hidden;margin-right:-48px}
+nav{margin-left:auto;display:flex;position:relative;height:100%;overflow-x:auto;scrollbar-width:none}
+nav a{display:flex;align-items:center;padding:0 14px;color:var(--mute);text-decoration:none;white-space:nowrap;font-size:.93rem;transition:color .2s}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+#ink{position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--blue);transition:transform .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1)}
+@media(max-width:860px){header{flex-wrap:wrap;height:auto;gap:0;padding-top:10px}.brand{font-size:1.15rem}nav{order:3;width:calc(100% + var(--pad)*2);margin:4px calc(var(--pad)*-1) 0;padding:0 calc(var(--pad) - 12px);height:44px}nav a{padding:0 12px}}
+
+main{view-transition-name:view;background:var(--bg);min-height:80vh}
+.js [data-view]:not(.on){display:none}
+.wrap{padding:clamp(48px,8vw,104px) var(--pad)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);border-top:1px solid var(--line);padding:clamp(40px,6vw,72px) var(--pad)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>div>p+p{margin-top:14px}
+.head{padding:clamp(48px,8vw,104px) var(--pad) clamp(32px,5vw,56px)}
+.btn{display:inline-block;padding:13px 24px;border:1px solid currentColor;border-radius:3px;text-decoration:none;font-weight:700;font-size:.93rem;color:var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.hero{background:var(--deep);color:var(--on-deep);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:40px;padding:clamp(48px,8vw,112px) var(--pad)}
+.hero p{font-size:1.2rem;margin-top:26px;max-width:46ch;opacity:.86}
+.hero .btn{color:var(--on-deep)}.hero .btn:hover{background:var(--on-deep);color:var(--deep)}
+.hero .btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.hero .btn.main:hover{background:#8c8afd;color:#fff}
+.seal{width:min(100%,440px);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;background:#fff;padding:5px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.seal{width:min(62vw,300px);grid-row:1}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;border-bottom:1px solid var(--line)}
+.facts li{padding:32px var(--pad) 36px;padding-right:20px;border-left:1px solid var(--line)}
+.facts li:first-child{border:0}
+.facts b{display:block;font:300 clamp(2.2rem,4vw,3.4rem)/1.1 var(--serif)}
+.facts span{color:var(--mute);font-size:.92rem}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
+
+.rows{list-style:none}
+.rows>li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.rows>li:first-child{border-top:0;padding-top:0}
+@media(max-width:560px){.rows>li{grid-template-columns:minmax(0,1fr)}}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 var(--pad) 80px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;padding:24px;background:var(--deep);color:var(--on-deep);text-decoration:none;border-radius:3px;transition:background .25s,color .25s}
+.tile:hover,.tile:focus-visible{background:var(--blue);color:#fff}
+.tile h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.tile span{font-size:.93rem;opacity:.85}
+mark{background:var(--blue);color:#fff}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding:40px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:16px 32px;font-size:.92rem}
+footer span{margin-right:auto;color:var(--mute)}
+
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-old(view){animation:out .25s ease both}
+::view-transition-new(view){animation:in .55s .12s cubic-bezier(.2,.7,.1,1) both}
+@keyframes out{to{opacity:0;transform:translateX(calc(var(--dir,1)*-32px))}}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--dir,1)*48px))}}
+::view-transition-old(view),::view-transition-new(view){height:auto;mix-blend-mode:normal}
+::view-transition-group(view){animation:none}
+::view-transition-group(header){z-index:2}
+::view-transition-old(header){display:none}
+::view-transition-new(header){animation:none}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+.hero .btn.main{border-color:#9b99ff}
+button.tile{border:0;cursor:pointer;text-align:left;font-family:var(--sans)}
+button.tile[aria-pressed=true]{background:var(--blue);color:#fff}
+.tiles.flush{padding-bottom:40px}
+.field{display:grid;gap:6px;margin-bottom:16px;font-weight:700;font-size:.9rem}
+.field input,.field select,.field textarea{font:400 1rem var(--sans);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:12px 14px;width:100%}
+button.btn{background:none;cursor:pointer}button.btn:hover{background:var(--ink)}
+dialog{margin:auto;width:min(520px,calc(100% - 32px));max-height:90vh;padding:28px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(16 6 28/.65)}
+.notice{background:var(--soft);border-left:3px solid var(--blue);padding:12px 14px;margin:14px 0 20px;font-size:.92rem}
+.btn.main,.hero .btn.main,.hero .btn.main:hover,.tile:hover,.tile:focus-visible,button.tile[aria-pressed=true],mark{color:#fff}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body data-route="home">
+<a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to content</a>
+<header><a class="brand" href="#home"><img class="mark" src="assets/seal.webp" alt="" width="36" height="36">Defense</a><nav aria-label="Main"><a href="#home">Home</a><a href="#branches">Branches</a><a href="#guard">Provincial Guard</a><a href="#departments">Departments</a><i id="ink"></i></nav></header>
+<main id="content" tabindex="-1">
+<section data-view="home" class="on" aria-labelledby="h-home"><div class="hero"><div><h1 id="h-home">Ministry of Defense</h1><p>Defending the sovereignty, territorial integrity, and citizens of the United Provinces across land, sea, and air.</p>
+<div class="btns"><a class="btn main" href="#branches">See armed branches</a><a class="btn" href="#guard">Provincial Guard</a></div></div>
+<img class="seal" src="assets/seal.webp" alt="Seal of Sangaia" width="720" height="720"></div><ul class="facts"><li><b>5</b><span>constitutional departments</span></li><li><b>5</b><span>Provincial Guards coordinated</span></li><li><b>3</b><span>domains: land, sea, and air</span></li><li><b>100%</b><span>duty tariffs dedicated to defense</span></li></ul><div class="split"><h2>Constitutional mandate</h2><div><p>Under Article Four of the Constitution, the Ministry of Defense defends the sovereignty, territorial integrity, and citizens of the United Provinces against foreign aggression across land, sea, and air.</p><p>In accordance with Article Two, Sangaia maintains strict neutrality in all foreign wars and international conflicts while safeguarding its borders, ports, and airspace.</p></div></div></section>
+<section data-view="branches" aria-labelledby="h-branches"><div class="head"><h1 id="h-branches">Armed forces</h1><p class="lede">Five constitutional departments organize Sangaia's defense across land, sea, coast, air, and logistics.</p></div><div class="split"><h2>Branches &amp; commands</h2><ul class="rows"><li><h3>Department of the Army</h3><p>Organizes, trains, and commands Sangaia’s land-based military forces.</p></li><li><h3>Department of the Navy</h3><p>Commands naval fleets, submarines, and maritime defense operations.</p></li><li><h3>Department of the Coast</h3><p>Protects coastal borders, ports, and territorial waters against sea-borne threats.</p></li><li><h3>Department of the Air</h3><p>Manages aerial defense, airspace security, and aviation forces.</p></li><li><h3>Department of Weaponry</h3><p>Oversees defense research, weapons innovation, and military logistics.</p></li></ul></div></section>
+<section data-view="guard" aria-labelledby="h-guard"><div class="head"><h1 id="h-guard">Provincial Guard</h1><p class="lede">Under Article Three of the Constitution, each Province may maintain a Provincial Guard operating in coordination with the Ministry of Defense.</p><div class="btns"><button type="button" class="btn" data-form="liaison">Contact defense liaison</button></div></div><div class="split"><h2>Regional security</h2><ul class="rows"><li><h3>Land, air, and coastal units</h3><p>Each Province may maintain land, air, or coastal guard units where geographically applicable.</p></li><li><h3>Domestic order</h3><p>Provincial Guards support disaster response, coastal patrol, and regional security in coordination with federal defense authorities.</p></li><li><h3>Incident reporting</h3><p>Report maritime hazards, airspace intrusions, or coastal border incidents directly to the ministry.</p><div class="btns"><button type="button" class="btn" data-form="incident">Report a defense incident</button></div></li></ul></div></section>
+<section data-view="departments" aria-labelledby="h-departments"><div class="head"><h1 id="h-departments">Departments</h1><p class="lede">Choose a department to see its constitutional mandate.</p></div><div class="tiles flush" id="tiles"></div><div id="dept" aria-live="polite"></div><div class="split"><h2>Office hours</h2><div><p>Command and watch offices operate 24 hours a day. Administrative offices are open Monday to Friday, 8:00 to 17:00, in the Administrative District in the capital.</p></div></div></section>
+</main>
+<footer><span>Ministry of Defense, the United Provinces of Sangaia</span><a href="https://sangaia.org/">Back to sangaia.org</a></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p class="notice">This is a preview. Online filing isn't connected yet, so nothing you type here is sent or saved.</p><div id="fields"></div>
+<div class="btns"><button type="button" class="btn" id="close">Close</button></div></dialog>
+<script>
+const D=[
+["Department of the Army", "Land-based military forces, training, and readiness", [["Ground commands", "Organizes, trains, and commands Sangaia's land-based military forces.", "branches"], ["Provincial Guard liaison", "Joint readiness and training with provincial land units.", "guard"]]],
+["Department of the Navy", "Naval fleets, submarines, and maritime defense", [["Fleet operations", "Commands naval fleets, submarines, and maritime defense operations.", "branches"], ["Maritime neutrality", "Escort and defense of Sangaian vessels in international waters."]]],
+["Department of the Coast", "Coastal borders, ports, and territorial waters", [["Coastal patrol", "Protects coastal borders, ports, and territorial waters against sea-borne threats.", "branches"], ["Port security", "Inspection and defense of Gulf harbors and estuaries."]]],
+["Department of the Air", "Aerial defense, airspace security, and aviation forces", [["Airspace security", "Manages aerial defense, airspace security, and aviation forces.", "branches"], ["Airfield readiness", "Monitoring and protection of national airspace."]]],
+["Department of Weaponry", "Defense research, weapons innovation, and military logistics", [["Research & logistics", "Oversees defense research, weapons innovation, and military logistics.", "branches"], ["Supply & maintenance", "Equipment standards and readiness across all five branches."]]]
+],F={"liaison": ["Contact defense liaison", [["Your name"], ["Province", ["New Jasper", "New Madison", "Liveland", "Sentinel", "Columbia"]], ["Unit or matter", ["Provincial Guard coordination", "Coastal / port security", "Airspace / aviation", "Logistics / weaponry"]], ["Details", 1]]], "incident": ["Report a defense incident", [["Your name"], ["Province", ["New Jasper", "New Madison", "Liveland", "Sentinel", "Columbia"]], ["Domain", ["Land / border", "Coastal / maritime", "Airspace"]], ["What happened", 1]]]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still0=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#tiles').innerHTML=D.map((d,i)=>`<button type="button" class="tile" data-dept="${i}"><h2>${d[0]}</h2><span>${d[1]}</span></button>`).join('');
+function dept(i,animate){$$('[data-dept]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dept==i));const el=$('#dept');
+el.innerHTML=`<div class="split"><h2>${D[i][0]}</h2><ul class="rows">${D[i][2].map(x=>`<li><h3>${x[0]}</h3><div><p>${x[1]}</p>${x[2]?`<a href="#${x[2]}">Go to ${x[2]}</a>`:''}</div></li>`).join('')}</ul></div>`;
+if(animate&&!still0())el.firstChild.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],400)}
+dept(0);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-form],[data-dept]');if(!t)return;
+if(t.dataset.dept)return dept(+t.dataset.dept,true);
+const f=F[t.dataset.form],src=$('.brand')?.textContent?.trim()||document.title;
+const lines=f[1].map(([l,k])=>Array.isArray(k)?`${l}: [${k.join(' / ')}]`:`${l}: ${k?'\n[Enter details here]':'[Enter here]'}`);
+const subj=`[${src}] ${f[0]}`;
+const body=`Hello,\n\nI am submitting a request for "${f[0]}" from ${src}:\n\n${lines.join('\n\n')}\n\nThank you,\n[Your Name]\n[Your Email]`;
+location.href=`mailto:jack@sangaia.org?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`});
+$('#close').onclick=()=>$('#dlg').close();
+addEventListener('hashchange',()=>$('#dlg').open&&$('#dlg').close());
+
+const order=$$('[data-view]').map(s=>s.dataset.view),links=$$('nav a'),ink=$('#ink');
+let now='home';
+function moveInk(){const a=links[order.indexOf(now)];ink.style.width=a.offsetWidth-28+'px';ink.style.transform=`translateX(${a.offsetLeft+14}px)`;const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2})}
+function show(id){now=id;document.body.dataset.route=id;
+$$('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view==id));
+links.forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+scrollTo(0,0);moveInk();document.title=(id=='home'?'':links[order.indexOf(id)].textContent+' | ')+'Ministry of Defense, Sangaia'}
+const seal=$('.seal'),mark=$('.mark'),ease='cubic-bezier(.6,0,.2,1)';
+let turn=0;
+const target=()=>{const h=location.hash.slice(1);return order.includes(h)?h:'home'};
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const above=el=>`translateY(${-el.getBoundingClientRect().bottom-8}px)`;
+async function route(){const id=target(),t=++turn;
+[seal,mark].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+if(id==now)return;
+const leaving=now=='home',arriving=id=='home';
+document.documentElement.style.setProperty('--dir',order.indexOf(id)<order.indexOf(now)?-1:1);
+if(still())return show(id);
+const out=leaving?seal:arriving?mark:null;
+if(out&&out.getBoundingClientRect().bottom>0){try{await out.animate({transform:['none',above(out)]},{duration:leaving?420:220,easing:ease,fill:'forwards'}).finished}catch{return}if(t!=turn)return}
+const swap=()=>{show(id);out&&out.getAnimations().forEach(a=>a.cancel());
+if(leaving)mark.animate({transform:['translateY(-72px)','none']},{duration:480,delay:120,easing:ease,fill:'backwards'});
+if(arriving)seal.animate({transform:[above(seal),'none']},{duration:600,delay:80,easing:ease,fill:'backwards'})};
+document.startViewTransition?document.startViewTransition(swap):swap()}
+addEventListener('hashchange',route);addEventListener('resize',moveInk);
+show(target());document.fonts.ready.then(moveInk);
+</script>
+</body>
+</html>
